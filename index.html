@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<!--
+  ================================================================
+  WEDDING INVITATION: Mohit Kumar Chourasia & Jyoti Kumari
+  Date    : 15 February 2027 (Monday) | 7:00 PM IST
+  Venue   : Jain Milan, Shakti mandir - Jain Milan,
+            Jora Phatak Road, Dhanbad, Jharkhand 826001
+  Maps    : https://maps.app.goo.gl/VqkYeCneLn6xkxSU8?g_st=aw
+  Events  : 1) Matkor/Mandpachadn – 13 Feb 2027 (Sat)
+            2) Haldi/Dev Pujan, Dhritahari – 14 Feb 2027 (Sun)
+            3) Wedding/Reception – 15 Feb 2027 (Mon) 7:00 PM
+  RSVP    : +91 XXXXXXXXXX (replace before publishing)
+  Photos  : photo1.jpg–photo5.jpg (same folder as this file)
+  ================================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohit &amp; Jyoti — Wedding Invitation | 15 Feb 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="Envelop with MJ Intials.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Rozha+One&family=Yatra+One&family=Baloo+2:wght@500&family=Noto+Serif+Devanagari:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   CSS CUSTOM PROPERTIES
+   ================================================================ */
+:root {
+  --pg-bg:       #F7EDD8;
+  --sec-tint:    #FFF5E6;
+  --card-bg:     #FFFDF7;
+  --maroon:      #8B1A1A;
+  --maroon-dk:   #6B1515;
+  --gold:        #C9973A;
+  --gold-lt:     #E8C97A;
+  --brown:       #3D2B1F;
+  --rose:        #D4647A;
+  --marigold:    #F4A022;
+  --cream:       #FBF4E8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--pg-bg);color:var(--brown);font-family:'EB Garamond',serif;font-size:16px;line-height:1.75}
+
+/* Parchment noise texture */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+
+/* Hindi secondary text — Devanagari */
+.hi{font-family:'Rozha One',serif;font-size:.85em;display:block;opacity:.78;line-height:1.5}
+/* English secondary text — used BELOW Hindi primary lines */
+.en-sub{font-family:'EB Garamond',serif;font-size:.82em;display:block;opacity:.68;font-style:italic;line-height:1.4}
+/* Merged bilingual eyebrow label (replaces two stacked <p> labels) */
+.sec-eyebrow{
+  display:block;text-align:center;
+  font-family:'Rozha One',serif;
+  font-size:16px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;
+  margin-bottom:8px;
+}
+.sec-eyebrow .dot{color:rgba(201,151,58,.5);margin:0 6px}
+.sec-eyebrow .en{font-family:'Cinzel Decorative',serif;font-size:12px;letter-spacing:3px}
+
+/* Focus ring */
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ================================================================
+   SCROLL REVEAL
+   ================================================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;padding:11px 24px;
+  background:var(--maroon);color:#FFF8E7;
+  border:2px solid var(--gold);border-radius:3px;
+  font-family:'Cinzel Decorative',serif;font-size:13px;letter-spacing:.8px;
+  cursor:pointer;text-decoration:none;
+  transition:background .25s,color .25s,transform .2s;
+}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--maroon);transform:scale(1.03)}
+.btn-ghost{background:transparent;color:var(--maroon);border-color:var(--maroon)}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--maroon);color:#FFF8E7}
+.btn-gold{background:var(--gold);color:var(--maroon-dk);border-color:var(--gold-lt)}
+.btn-gold:hover,.btn-gold:focus-visible{background:var(--gold-lt);color:var(--maroon-dk)}
+
+/* ================================================================
+   ENVELOPE REVEAL OVERLAY
+   ================================================================ */
+/* ── Overlay ── */
+#reveal-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(ellipse 130% 120% at 50% 42%,#2D1810 0%,#130904 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:22px;overflow:hidden;cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#reveal-overlay.closing{opacity:0;transition:opacity 0.45s ease;pointer-events:none}
+#reveal-overlay.done{display:none;pointer-events:none}
+
+/* Envelope image card — portrait, natural size */
+.env-wrap{
+  position:relative;
+  width:min(310px,56vh,80vw);
+  aspect-ratio:736/1308;
+  background-image:url('Envelop with MJ Intials.jpg');
+  background-size:cover;
+  background-position:center top;
+  border-radius:4px;
+  box-shadow:0 28px 80px rgba(0,0,0,0.65),0 8px 24px rgba(0,0,0,0.35),0 0 0 1px rgba(201,151,58,0.2);
+  perspective:1000px;
+  overflow:visible;
+}
+
+/* Idle shimmer on the envelope */
+.env-shimmer{
+  position:absolute;inset:0;border-radius:4px;z-index:6;pointer-events:none;
+  background:linear-gradient(
+    125deg,
+    transparent 0%,
+    rgba(255,252,210,0) 36%,
+    rgba(255,252,210,0.13) 50%,
+    rgba(255,252,210,0) 64%,
+    transparent 100%
+  );
+  background-size:200% 200%;
+  animation:shimmer-sweep 5s ease-in-out infinite;
+}
+@keyframes shimmer-sweep{
+  0%{background-position:-60% -60%}
+  60%{background-position:160% 160%}
+  100%{background-position:160% 160%}
+}
+
+/* ── 3-D Flap cover ── */
+.env-flap-cover{
+  position:absolute;
+  top:-1px;left:-1px;right:-1px;
+  height:48%;
+  transform-origin:50% 0;
+  transform-style:preserve-3d;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  opacity:0;
+  z-index:4;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,0.22));
+}
+.env-flap-cover svg{display:block;width:100%;height:100%}
+.env-wrap.open .env-flap-cover{
+  animation:flap-open 0.8s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+}
+@keyframes flap-open{
+  0%  {opacity:1;transform:rotateX(0deg)}
+  100%{opacity:1;transform:rotateX(-185deg)}
+}
+
+/* Crease line where flap meets body */
+.env-flap-crease{
+  position:absolute;
+  top:48%;left:0;right:0;
+  height:1px;
+  background:rgba(170,120,55,0.22);
+  z-index:3;pointer-events:none;
+}
+
+/* MJ pendant — centred on the hanging tag in the image (~58% from top) */
+.env-pendant{
+  position:absolute;
+  top:60%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:5;
+  display:flex;flex-direction:column;align-items:center;
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1),opacity 0.35s ease;
+  pointer-events:none;
+}
+.env-pendant.burst{transform:translate(-50%,-50%) scale(0);opacity:0}
+.env-mj-seal{
+  display:block;
+  width:clamp(30px,7vw,42px);
+  mix-blend-mode:multiply;
+  opacity:0.85;
+  animation:seal-pulse 2.6s ease-in-out infinite;
+}
+@keyframes seal-pulse{
+  0%,100%{opacity:0.72;transform:scale(1)}
+  55%{opacity:0.95;transform:scale(1.05)}
+}
+.env-pearl{
+  width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#FFF 0%,#EDE8DC 45%,#C8BC98 100%);
+  box-shadow:0 2px 6px rgba(0,0,0,0.3),inset 0 1px 2px rgba(255,255,255,0.9);
+  animation:pearl-glow 2.4s ease-in-out infinite;
+}
+@keyframes pearl-glow{
+  0%,100%{box-shadow:0 2px 6px rgba(0,0,0,0.3),0 0 0 0 rgba(201,151,58,0.5),inset 0 1px 2px rgba(255,255,255,0.9)}
+  55%{box-shadow:0 2px 6px rgba(0,0,0,0.3),0 0 0 14px rgba(201,151,58,0),inset 0 1px 2px rgba(255,255,255,0.9)}
+}
+.env-tag{
+  margin-top:4px;
+  width:48px;height:58px;
+  background:rgba(253,250,245,0.92);
+  border:1px solid rgba(201,151,58,0.5);
+  clip-path:polygon(20% 0%,80% 0%,100% 25%,100% 75%,80% 100%,20% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,0.2);
+  animation:tag-sway 3.2s ease-in-out infinite;
+}
+@keyframes tag-sway{
+  0%,100%{transform:rotate(-3deg)}
+  50%{transform:rotate(3deg)}
+}
+.env-tag-text{
+  font-family:'Cinzel Decorative',serif;
+  font-size:8px;color:var(--gold);
+  letter-spacing:1px;text-align:center;line-height:1.5;
+}
+
+/* ── Hint text ── */
+.env-hint{
+  font-family:'EB Garamond',serif;font-size:15px;
+  color:rgba(230,200,150,0.75);
+  text-align:center;letter-spacing:.5px;z-index:5;
+  animation:blink-hint 2.4s ease-in-out infinite;
+}
+.env-hint .hi{text-align:center;display:block;margin-top:2px;font-size:14px}
+@keyframes blink-hint{0%,100%{opacity:.4}55%{opacity:1}}
+
+/* ── Particle burst ── */
+.burst-particle{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:10001;
+  animation:p-fly 0s ease-out forwards;
+}
+@keyframes p-fly{
+  0%{transform:translate(0,0) scale(1);opacity:1}
+  100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+#hero{
+  min-height:100svh;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:52px 24px 60px;overflow:hidden;z-index:1;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(255,248,231,.55) 0%,transparent 100%);
+  will-change:transform;
+}
+.hero-arch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:min(600px,100%);pointer-events:none;opacity:.12;
+}
+.blessing{
+  font-family:'Rozha One',serif;
+  font-size:clamp(16px,3.8vw,24px);
+  color:var(--gold);letter-spacing:3px;margin-bottom:10px;
+}
+.hero-ornament{color:var(--gold);font-size:18px;line-height:1;margin:5px 0}
+.couple-names{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(20px,5vw,46px);
+  color:var(--maroon);line-height:1.2;margin:4px 0;
+}
+.couple-amp{
+  display:block;font-family:'Great Vibes',cursive;
+  font-size:clamp(26px,7vw,62px);
+  color:var(--gold);line-height:.85;margin:3px 0;
+}
+.hero-subtitle{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(17px,3.8vw,30px);
+  color:var(--maroon);opacity:.9;margin:10px 0 3px;
+}
+.hero-subtitle-hi{
+  font-family:'Rozha One',serif;
+  font-size:clamp(16px,3.5vw,22px);
+  color:var(--maroon);opacity:.7;margin-bottom:12px;
+}
+.hero-date{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(11px,2vw,15px);
+  color:var(--gold);letter-spacing:2px;margin:12px 0;
+}
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  color:var(--gold);font-size:28px;line-height:1;
+  animation:bounce-hint 1.6s ease-in-out infinite;
+}
+@keyframes bounce-hint{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(9px)}
+}
+
+/* ================================================================
+   SECTION WRAPPER
+   ================================================================ */
+.sec-wrap{
+  position:relative;z-index:1;
+  padding:72px 24px;
+  max-width:880px;margin:0 auto;
+}
+.sec-full{max-width:100%;padding-left:0;padding-right:0}
+.sec-tint{background:var(--sec-tint)}
+
+/* .sec-label and .sec-label-en merged into .sec-eyebrow */
+.sec-title{
+  text-align:center;font-family:'Cinzel Decorative',serif;
+  font-size:clamp(20px,4.5vw,32px);color:var(--maroon);margin-bottom:8px;
+}
+.sec-divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;margin:12px auto 36px;color:var(--gold);font-size:18px;
+}
+.sec-divider::before,.sec-divider::after{
+  content:'';flex:1;max-width:90px;
+  height:1px;background:var(--gold);opacity:.45;
+}
+
+/* ================================================================
+   COUPLE CARDS
+   ================================================================ */
+.couple-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;
+}
+@media(max-width:600px){.couple-grid{grid-template-columns:1fr;gap:18px}}
+
+.couple-card{
+  background:var(--card-bg);
+  border:1.5px solid rgba(201,151,58,.35);border-radius:4px;
+  padding:28px 20px;text-align:center;
+  box-shadow:0 4px 22px rgba(139,26,26,.07);
+  position:relative;
+}
+.couple-card::after{
+  content:'';position:absolute;inset:7px;
+  border:1px solid rgba(201,151,58,.18);border-radius:2px;pointer-events:none;
+}
+
+.caric-frame{
+  width:154px;height:174px;margin:0 auto 16px;
+  border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+  border:3px solid var(--gold);overflow:hidden;
+  background:linear-gradient(155deg,#FFF5E6 0%,#EFE0C2 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.caric-frame img{width:100%;height:100%;object-fit:cover}
+
+.card-role{
+  font-family:'Cinzel Decorative',serif;font-size:12px;
+  letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;
+}
+.card-name{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(15px,2.5vw,20px);color:var(--maroon);margin-bottom:3px;
+}
+.card-name-hi{
+  font-family:'Rozha One',serif;font-size:14px;
+  color:var(--maroon);opacity:.72;margin-bottom:14px;
+}
+
+.bio-list{
+  list-style:none;text-align:left;font-size:14px;
+  font-family:'Yatra One',serif;
+  border-top:1px solid rgba(201,151,58,.2);padding-top:12px;
+}
+.bio-list li{padding:3px 0;border-bottom:1px solid rgba(201,151,58,.1);display:flex;flex-wrap:wrap;align-items:flex-start}
+.bio-list li:last-child{border-bottom:none}
+.bio-key{color:var(--gold);font-weight:600;margin-right:4px;font-family:'Yatra One',serif;flex-shrink:0}
+.bio-val{flex:1;min-width:0}
+.bio-hi-line{
+  font-family:'EB Garamond',serif;font-size:14px;
+  opacity:.72;display:flex;align-items:flex-start;margin-top:1px;font-style:italic;flex:0 0 100%;
+}
+.bio-hi-key{flex-shrink:0;margin-right:3px}
+.bio-hi-val{flex:1;min-width:0}
+
+/* ================================================================
+   COUNTDOWN
+   ================================================================ */
+#section-countdown{
+  background:linear-gradient(155deg,var(--maroon) 0%,#4A0A0A 100%);
+  padding:72px 24px;position:relative;z-index:1;
+}
+#section-countdown .sec-eyebrow{color:var(--gold-lt)}
+#section-countdown .sec-eyebrow .en{color:var(--gold-lt)}
+#section-countdown .sec-title{color:#FFF8E7;font-family:'Yatra One',serif}
+#section-countdown .sec-divider{color:var(--gold-lt)}
+#section-countdown .sec-divider::before,
+#section-countdown .sec-divider::after{background:var(--gold-lt)}
+
+.countdown-row{
+  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px;
+}
+.cd-unit{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(232,200,122,.35);border-radius:4px;
+  padding:18px 14px;min-width:76px;text-align:center;
+}
+.cd-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(28px,7vw,50px);
+  color:var(--gold-lt);display:block;line-height:1;
+}
+.cd-lbl{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,248,231,.65);margin-top:5px;display:block;
+}
+.cd-lbl .hi{color:rgba(255,248,231,.55);font-size:11px}
+#just-married{
+  display:none;font-family:'Great Vibes',cursive;
+  font-size:clamp(36px,8vw,56px);color:var(--gold-lt);text-align:center;
+}
+
+/* ================================================================
+   VENUE
+   ================================================================ */
+.venue-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;
+  margin-bottom:24px;
+}
+.v-card{
+  background:var(--card-bg);border:1px solid rgba(201,151,58,.3);
+  border-radius:4px;padding:18px 14px;text-align:center;
+  box-shadow:0 2px 12px rgba(139,26,26,.05);
+}
+.v-icon{font-size:22px;margin-bottom:7px;display:block}
+.v-lbl{
+  font-family:'Cinzel Decorative',serif;font-size:10px;
+  letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:4px;
+}
+.v-val{font-family:'EB Garamond',serif;font-size:15px;color:var(--maroon);font-weight:600}
+.v-val .hi{font-size:13px}
+
+.venue-info-block{
+  max-width:420px;margin:0 auto 20px;
+  background:var(--card-bg);border:1px solid rgba(201,151,58,.3);
+  border-radius:6px;padding:6px 0;
+  box-shadow:0 2px 14px rgba(139,26,26,.06);
+}
+.venue-info-row{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 20px;
+}
+.venue-info-row+.venue-info-row{border-top:1px solid rgba(201,151,58,.15)}
+.venue-info-row .v-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.venue-info-row .v-val{margin:0 0 2px;line-height:1.3}
+.venue-addr{
+  text-align:center;font-size:14px;color:var(--brown);
+  margin:14px 0 20px;line-height:1.6;
+}
+.venue-btn-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+
+.map-wrap{
+  margin-top:24px;border-radius:4px;overflow:hidden;
+  border:1px solid rgba(201,151,58,.3);
+  box-shadow:0 4px 20px rgba(139,26,26,.08);
+  cursor:pointer;transition:box-shadow .3s;
+}
+.map-wrap:hover{box-shadow:0 8px 32px rgba(139,26,26,.15)}
+.map-wrap svg{width:100%;display:block}
+.map-caption{
+  text-align:center;padding:10px;font-size:13px;
+  color:var(--maroon);background:var(--card-bg);
+  border-top:1px solid rgba(201,151,58,.2);
+}
+
+/* ================================================================
+   EVENTS TIMELINE
+   ================================================================ */
+.timeline{position:relative;padding-left:52px;margin-top:16px}
+.timeline::before{
+  content:'';position:absolute;left:22px;top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom,var(--gold),var(--rose),var(--gold));
+}
+.tl-item{position:relative;margin-bottom:40px}
+.tl-item:last-child{margin-bottom:0}
+.tl-marker{
+  position:absolute;left:-40px;top:6px;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--maroon);border:2.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold-lt);
+  box-shadow:0 2px 10px rgba(139,26,26,.2);
+}
+.tl-card{
+  background:var(--card-bg);border:1px solid rgba(201,151,58,.28);
+  border-radius:4px;padding:20px 20px 16px;
+  box-shadow:0 2px 12px rgba(139,26,26,.05);
+}
+.tl-name-hi{
+  font-family:'Rozha One',serif;
+  font-size:clamp(16px,3vw,21px);color:var(--maroon);font-weight:700;margin-bottom:2px;
+}
+.tl-name-en{
+  font-family:'Cinzel Decorative',serif;font-size:13px;
+  color:var(--maroon);opacity:.72;margin-bottom:10px;letter-spacing:.5px;
+}
+.tl-meta{font-size:14px;color:var(--brown);line-height:1.6}
+.tl-meta .hi{font-size:13px;opacity:.8}
+.tl-row{display:flex;align-items:flex-start;gap:7px;margin:3px 0}
+.tl-row>span:last-child{font-family:'Baloo 2',sans-serif;font-weight:500}
+.tl-icon{color:var(--gold);min-width:18px;font-size:15px}
+
+/* ================================================================
+   PHOTO ALBUM — animated duo + couple erupt
+   ================================================================ */
+.album-anim-outer{
+  position:relative;max-width:520px;margin:16px auto 0;
+}
+.album-anim-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.album-anim-card{
+  aspect-ratio:3/4;border:2px solid rgba(201,151,58,.35);
+  border-radius:3px;overflow:hidden;cursor:pointer;
+}
+.album-anim-card img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Initial state: cropped vertically + offset horizontally */
+.anim-groom{clip-path:inset(44% 0 10% 0);transform:translateX(-45px);opacity:0}
+.anim-bride{clip-path:inset(10% 0 44% 0);transform:translateX(45px);opacity:0}
+
+/* Phase 1: slide in + settle at 10% crop each side */
+.anim-groom.al-entered{
+  clip-path:inset(10% 0 10% 0);transform:translateX(0);opacity:1;
+  transition:clip-path .9s ease,transform .9s ease,opacity .7s ease;
+}
+.anim-bride.al-entered{
+  clip-path:inset(10% 0 10% 0);transform:translateX(0);opacity:1;
+  transition:clip-path .9s ease,transform .9s ease,opacity .7s ease;
+}
+
+/* Phase 2: slide toward center */
+.anim-groom.al-merging{
+  transform:translateX(50%);opacity:.18;
+  transition:transform .75s ease-in,opacity .5s ease;
+}
+.anim-bride.al-merging{
+  transform:translateX(-50%);opacity:.18;
+  transition:transform .75s ease-in,opacity .5s ease;
+}
+
+/* Couple overlay */
+.album-couple-overlay{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.album-couple-card{
+  width:calc(50% - 5px);aspect-ratio:3/4;
+  border:3px solid var(--gold);border-radius:3px;overflow:hidden;
+  transform:scale(0);opacity:0;
+  transition:transform .65s cubic-bezier(.34,1.56,.64,1),opacity .3s ease;
+  pointer-events:none;cursor:default;
+  box-shadow:0 8px 32px rgba(139,26,26,.3);
+}
+.album-couple-card img{width:100%;height:100%;object-fit:cover;display:block}
+.album-couple-card.al-erupted{
+  transform:scale(1);opacity:1;pointer-events:auto;
+}
+.album-couple-card.al-erupted:hover{
+  transform:scale(1.06);
+  transition:transform .35s ease;
+}
+/* Smooth exit (reverse) */
+.anim-groom.al-exit{
+  clip-path:inset(44% 0 10% 0)!important;transform:translateX(-45px)!important;opacity:0!important;
+  transition:clip-path .5s ease,transform .5s ease,opacity .4s ease!important;
+}
+.anim-bride.al-exit{
+  clip-path:inset(10% 0 44% 0)!important;transform:translateX(45px)!important;opacity:0!important;
+  transition:clip-path .5s ease,transform .5s ease,opacity .4s ease!important;
+}
+.album-couple-card.al-exit{
+  transform:scale(0)!important;opacity:0!important;
+  transition:transform .4s ease,opacity .3s ease!important;
+}
+/* Album 1-col on very small screens */
+@media(max-width:360px){.album-anim-grid{grid-template-columns:1fr}}
+
+/* Lightbox */
+#lightbox{
+  display:none;position:fixed;inset:0;z-index:8000;
+  background:rgba(20,5,2,.93);
+  align-items:center;justify-content:center;flex-direction:column;
+}
+#lightbox.open{display:flex}
+#lightbox-img{
+  max-width:90vw;max-height:78vh;
+  object-fit:contain;border:2px solid var(--gold);border-radius:3px;
+  display:block;
+}
+.lb-row{display:flex;align-items:center;gap:18px;margin-top:14px}
+.lb-btn{
+  background:rgba(201,151,58,.2);border:1.5px solid var(--gold);
+  color:var(--gold-lt);font-size:20px;
+  min-width:48px;min-height:48px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;font-family:inherit;
+}
+.lb-btn:hover{background:var(--gold);color:var(--maroon)}
+.lb-counter{color:var(--gold-lt);font-family:'EB Garamond',serif;font-size:16px}
+.lb-close{
+  position:absolute;top:18px;right:18px;
+  background:rgba(201,151,58,.2);border:1.5px solid var(--gold);
+  color:var(--gold-lt);font-size:18px;
+  min-width:48px;min-height:48px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;font-family:inherit;
+}
+.lb-close:hover{background:var(--gold);color:var(--maroon)}
+
+/* ================================================================
+   COUPLE FOOTER ILLUSTRATION
+   ================================================================ */
+.footer-couple-wrap{
+  display:flex;justify-content:center;gap:0;
+  margin-bottom:28px;
+  position:relative;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+#footer{
+  background:linear-gradient(155deg,var(--maroon) 0%,#3A0808 100%);
+  padding:64px 24px calc(40px + env(safe-area-inset-bottom));
+  text-align:center;position:relative;z-index:1;overflow:hidden;
+}
+#footer .couple-names{color:var(--gold-lt);font-size:clamp(32px,8vw,56px);letter-spacing:6px}
+#footer .hero-date{color:rgba(232,200,122,.8);font-size:14px}
+.footer-venue{color:rgba(255,248,231,.65);font-size:14px;margin:6px 0 20px;font-family:'Baloo 2',sans-serif}
+.footer-msg{
+  max-width:520px;margin:0 auto 10px;
+  font-size:15px;color:rgba(255,248,231,.88);font-family:'EB Garamond',serif;
+  line-height:1.85;
+}
+.footer-msg .hi{color:rgba(232,200,122,.7)}
+.footer-btn-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.footer-copy{
+  margin-top:36px;font-size:12px;color:rgba(255,248,231,.35);
+  font-family:'EB Garamond',serif;
+}
+
+/* Lanterns */
+.lantern{
+  position:fixed;pointer-events:none;z-index:7000;font-size:34px;
+  animation:lantern-rise 4.2s ease-out forwards;
+}
+@keyframes lantern-rise{
+  0%{transform:translateY(0) rotate(-3deg);opacity:1}
+  60%{opacity:.9}
+  100%{transform:translateY(-105vh) rotate(10deg);opacity:0}
+}
+
+/* ================================================================
+   PAPER PLANE LAYER
+   ================================================================ */
+#plane-layer{
+  position:absolute;top:0;left:0;width:100%;
+  pointer-events:none;z-index:500;overflow:visible;
+}
+
+/* ================================================================
+   PETALS
+   ================================================================ */
+.petal{
+  position:fixed;top:-16px;pointer-events:none;z-index:400;
+  animation:petal-fall linear infinite;border-radius:70% 0 70% 0;
+}
+@keyframes petal-fall{
+  0%{transform:translateY(-16px) rotate(0deg) translateX(0);opacity:.85}
+  25%{transform:translateY(25vh) rotate(80deg) translateX(14px)}
+  50%{transform:translateY(50vh) rotate(170deg) translateX(-11px);opacity:.7}
+  75%{transform:translateY(75vh) rotate(260deg) translateX(13px)}
+  100%{transform:translateY(108vh) rotate(360deg) translateX(0);opacity:.25}
+}
+
+/* ================================================================
+   GLITTER SPARKLES
+   ================================================================ */
+.glitter{
+  position:fixed;pointer-events:none;z-index:300;
+  width:12px;height:12px;
+  animation:gl-twinkle ease-in-out infinite;
+}
+.glitter::before,.glitter::after{
+  content:'';position:absolute;background:var(--gold-lt);border-radius:1px;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+}
+.glitter::before{width:2px;height:10px}
+.glitter::after{width:10px;height:2px}
+@keyframes gl-twinkle{
+  0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}
+  50%{opacity:.9;transform:scale(1.3) rotate(45deg)}
+}
+
+/* ================================================================
+   CURSOR / TAP GLOW
+   ================================================================ */
+#cursor-canvas{position:fixed;inset:0;pointer-events:none;z-index:600}
+
+/* ================================================================
+   REDUCED MOTION — kill all fx
+   ================================================================ */
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .petal,.glitter{display:none!important}
+  .anim-groom,.anim-bride{clip-path:none!important;transform:none!important;opacity:1!important}
+  .album-couple-card{transform:scale(1)!important;opacity:1!important;pointer-events:auto!important}
+  #cursor-canvas{display:none!important}
+  #plane-layer{display:none!important}
+  #reveal-overlay{display:none!important}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+
+/* ================================================================
+   RESPONSIVE — MOBILE FIRST
+   ================================================================ */
+@media(max-width:600px){
+  #hero{padding:72px 18px 56px}
+  .sec-wrap{padding:48px 16px}
+
+  /* Couple names never overflow */
+  .couple-names{font-size:clamp(20px,6vw,32px);word-break:break-word}
+  .couple-amp{font-size:clamp(28px,9vw,52px)}
+
+  /* Couple bio table readable on 360px */
+  .bio-list{font-size:13px}
+
+  /* Venue buttons stack */
+  .venue-btn-row{flex-direction:column;align-items:stretch}
+  .venue-btn-row .btn{width:100%;justify-content:center}
+
+  /* Events timeline */
+  .timeline{padding-left:44px}
+  .timeline::before{left:18px}
+  .tl-marker{left:-34px;width:30px;height:30px;font-size:11px}
+  .tl-name-hi{font-size:16px}
+  .tl-name-en{font-size:12px}
+
+  /* Countdown units smaller gap */
+  .countdown-row{gap:8px}
+  .cd-unit{padding:14px 10px;min-width:68px}
+  .cd-num{font-size:clamp(24px,7vw,40px)}
+
+  /* Album already 2-column */
+
+  /* Footer buttons stack */
+  .footer-btn-row{flex-direction:column;align-items:stretch}
+  .footer-btn-row .btn,.footer-btn-row a.btn{width:100%;justify-content:center}
+
+  /* Venue cards 2-col */
+  .venue-cards{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:380px){
+  .couple-names{font-size:18px}
+  .cd-unit{min-width:58px;padding:12px 8px}
+  .cd-num{font-size:22px}
+  .cd-lbl{font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     SVG SYMBOL DEFS — Caricatures
+     ================================================================ -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+<defs>
+<!-- GROOM CARICATURE SYMBOL -->
+<symbol id="groom-caric" viewBox="0 0 160 190">
+  <!-- body / sherwani ivory -->
+  <ellipse cx="80" cy="175" rx="46" ry="22" fill="#F5F0E8"/>
+  <rect x="46" y="130" width="68" height="58" rx="10" fill="#F5F0E8"/>
+  <!-- sherwani gold border -->
+  <line x1="80" y1="130" x2="80" y2="185" stroke="#C9973A" stroke-width="2.5"/>
+  <rect x="46" y="130" width="68" height="4" rx="2" fill="#C9973A"/>
+  <!-- turban -->
+  <ellipse cx="80" cy="38" rx="38" ry="14" fill="#F0E8D5"/>
+  <ellipse cx="80" cy="36" rx="36" ry="12" fill="#E8DCC8"/>
+  <!-- turban gold band -->
+  <ellipse cx="80" cy="38" rx="38" ry="4" fill="none" stroke="#C9973A" stroke-width="2"/>
+  <!-- turban brooch -->
+  <circle cx="80" cy="34" r="5" fill="#C9973A"/>
+  <circle cx="80" cy="34" r="3" fill="#E8C97A"/>
+  <!-- head — warm brown skin -->
+  <ellipse cx="80" cy="78" rx="34" ry="38" fill="#B8784A"/>
+  <!-- neck -->
+  <rect x="68" y="112" width="24" height="20" rx="8" fill="#B8784A"/>
+  <!-- collar gold -->
+  <path d="M60,130 Q80,142 100,130" fill="none" stroke="#C9973A" stroke-width="2"/>
+  <!-- ear L -->
+  <ellipse cx="47" cy="80" rx="6" ry="8" fill="#A86A3E"/>
+  <!-- ear R -->
+  <ellipse cx="113" cy="80" rx="6" ry="8" fill="#A86A3E"/>
+  <!-- hair dark wavy -->
+  <ellipse cx="80" cy="52" rx="34" ry="18" fill="#2A1A0A"/>
+  <ellipse cx="50" cy="62" rx="12" ry="10" fill="#2A1A0A"/>
+  <ellipse cx="110" cy="62" rx="12" ry="10" fill="#2A1A0A"/>
+  <!-- beard full dark -->
+  <ellipse cx="80" cy="104" rx="28" ry="18" fill="#2A1A0A"/>
+  <ellipse cx="80" cy="96" rx="30" ry="12" fill="#2A1A0A"/>
+  <!-- moustache -->
+  <path d="M60,91 Q80,97 100,91" fill="#1A0D05" stroke="#1A0D05" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="65" cy="78" rx="8" ry="6" fill="#FFF8F0"/>
+  <ellipse cx="95" cy="78" rx="8" ry="6" fill="#FFF8F0"/>
+  <circle cx="66" cy="79" r="4.5" fill="#3D2010"/>
+  <circle cx="96" cy="79" r="4.5" fill="#3D2010"/>
+  <circle cx="67" cy="77" r="1.5" fill="#fff"/>
+  <circle cx="97" cy="77" r="1.5" fill="#fff"/>
+  <!-- eyebrows -->
+  <path d="M57,70 Q65,66 73,70" fill="none" stroke="#2A1A0A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M87,70 Q95,66 103,70" fill="none" stroke="#2A1A0A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- nose -->
+  <ellipse cx="80" cy="88" rx="5" ry="4" fill="#A06038"/>
+  <!-- smile visible above beard -->
+  <path d="M68,96 Q80,101 92,96" fill="none" stroke="#8B4A28" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+
+<!-- BRIDE CARICATURE SYMBOL -->
+<symbol id="bride-caric" viewBox="0 0 160 200">
+  <!-- lehenga / skirt deep crimson -->
+  <ellipse cx="80" cy="190" rx="52" ry="16" fill="#8B1A1A"/>
+  <path d="M38,145 Q80,205 122,145" fill="#8B1A1A"/>
+  <!-- blouse crimson -->
+  <rect x="52" y="118" width="56" height="30" rx="8" fill="#A02020"/>
+  <!-- dupatta / veil pink gold -->
+  <path d="M28,80 Q40,120 36,160" fill="rgba(220,100,80,.22)" stroke="#C9973A" stroke-width="1"/>
+  <path d="M132,80 Q120,120 124,160" fill="rgba(220,100,80,.22)" stroke="#C9973A" stroke-width="1"/>
+  <!-- neck -->
+  <rect x="68" y="108" width="24" height="16" rx="8" fill="#C4845A"/>
+  <!-- necklace gold choker -->
+  <path d="M56,118 Q80,126 104,118" fill="none" stroke="#C9973A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="80" cy="121" r="4" fill="#E8C97A"/>
+  <!-- head warm brown skin -->
+  <ellipse cx="80" cy="78" rx="33" ry="37" fill="#C4845A"/>
+  <!-- ear L -->
+  <ellipse cx="48" cy="80" rx="6" ry="8" fill="#B07044"/>
+  <!-- ear R -->
+  <ellipse cx="112" cy="80" rx="6" ry="8" fill="#B07044"/>
+  <!-- earring drop L -->
+  <circle cx="48" cy="88" r="3" fill="#C9973A"/>
+  <line x1="48" y1="90" x2="48" y2="97" stroke="#C9973A" stroke-width="1.5"/>
+  <circle cx="48" cy="99" r="3.5" fill="#E8C97A"/>
+  <!-- earring drop R -->
+  <circle cx="112" cy="88" r="3" fill="#C9973A"/>
+  <line x1="112" y1="90" x2="112" y2="97" stroke="#C9973A" stroke-width="1.5"/>
+  <circle cx="112" cy="99" r="3.5" fill="#E8C97A"/>
+  <!-- hair long wavy black -->
+  <ellipse cx="80" cy="52" rx="33" ry="18" fill="#1A0D05"/>
+  <path d="M47,60 Q38,100 42,150" fill="#1A0D05"/>
+  <path d="M113,60 Q122,100 118,150" fill="#1A0D05"/>
+  <ellipse cx="80" cy="52" rx="33" ry="16" fill="#1A0D05"/>
+  <!-- hair parting line -->
+  <line x1="80" y1="40" x2="80" y2="56" stroke="#2A1A0A" stroke-width="1.5"/>
+  <!-- bindi red -->
+  <circle cx="80" cy="66" r="4" fill="#CC2222"/>
+  <!-- eyes -->
+  <ellipse cx="65" cy="80" rx="8" ry="6" fill="#FFF8F0"/>
+  <ellipse cx="95" cy="80" rx="8" ry="6" fill="#FFF8F0"/>
+  <circle cx="65.5" cy="81" r="4.5" fill="#2A1208"/>
+  <circle cx="95.5" cy="81" r="4.5" fill="#2A1208"/>
+  <circle cx="66.5" cy="79" r="1.5" fill="#fff"/>
+  <circle cx="96.5" cy="79" r="1.5" fill="#fff"/>
+  <!-- kohl eyeliner -->
+  <path d="M57,80 Q65,75 73,80" fill="none" stroke="#1A0A05" stroke-width="1.5"/>
+  <path d="M87,80 Q95,75 103,80" fill="none" stroke="#1A0A05" stroke-width="1.5"/>
+  <!-- eyebrows arched -->
+  <path d="M57,71 Q65,67 73,71" fill="none" stroke="#1A0D05" stroke-width="2" stroke-linecap="round"/>
+  <path d="M87,71 Q95,67 103,71" fill="none" stroke="#1A0D05" stroke-width="2" stroke-linecap="round"/>
+  <!-- nose petite -->
+  <ellipse cx="80" cy="90" rx="4.5" ry="3.5" fill="#B07044"/>
+  <!-- lips smile -->
+  <path d="M68,99 Q80,106 92,99" fill="#C04040" stroke="#C04040" stroke-width="1"/>
+  <path d="M68,99 Q80,104 92,99" fill="#D86060"/>
+</symbol>
+
+<!-- COUPLE FULL-LENGTH SYMBOL -->
+<symbol id="couple-full" viewBox="0 0 320 220">
+  <!-- groom full length left -->
+  <use href="#groom-caric" x="10" y="20" width="140" height="175"/>
+  <!-- bride full length right -->
+  <use href="#bride-caric" x="168" y="10" width="140" height="195"/>
+  <!-- floral join ornament center -->
+  <text x="158" y="128" font-family="serif" font-size="22" fill="#C9973A" text-anchor="middle">❧</text>
+</symbol>
+</defs>
+</svg>
+
+<!-- ================================================================
+     5.1 ENVELOPE REVEAL OVERLAY
+     ================================================================ -->
+<div id="reveal-overlay" role="dialog" aria-modal="true" aria-label="Open your wedding invitation">
+
+  <!-- Portrait envelope card -->
+  <div class="env-wrap" id="env-wrap">
+
+    <!-- Idle shimmer sweep -->
+    <div class="env-shimmer"></div>
+
+    <!-- CSS flap — rotates open on tap -->
+    <div class="env-flap-cover" id="env-flap-cover">
+      <svg viewBox="0 0 200 171" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="flapG" x1="0" y1="0" x2="0.3" y2="1">
+            <stop offset="0%" stop-color="#FDF8F2"/>
+            <stop offset="55%" stop-color="#F5EBD8"/>
+            <stop offset="100%" stop-color="#EDD5B0"/>
+          </linearGradient>
+        </defs>
+        <!-- V-flap triangle — tip at bottom-centre, matches image flap -->
+        <polygon points="0,0 200,0 100,171" fill="url(#flapG)"/>
+        <!-- subtle fold crease lines -->
+        <line x1="0" y1="0" x2="100" y2="171" stroke="rgba(170,120,55,0.12)" stroke-width="1"/>
+        <line x1="200" y1="0" x2="100" y2="171" stroke="rgba(170,120,55,0.12)" stroke-width="1"/>
+        <!-- top border -->
+        <line x1="0" y1="0.6" x2="200" y2="0.6" stroke="rgba(201,151,58,0.2)" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <!-- Crease line where flap meets body -->
+    <div class="env-flap-crease"></div>
+
+    <!-- MJ monogram over pendant tag -->
+    <div class="env-pendant" id="env-pendant">
+      <img src="mj.svg" class="env-mj-seal" alt="MJ" loading="eager" fetchpriority="high">
+    </div>
+
+  </div>
+
+  <p class="env-hint">
+    ✦ &nbsp;Tap to open your invitation&nbsp; ✦
+    <span class="hi">निमंत्रण खोलने के लिए स्पर्श करें</span>
+  </p>
+</div>
+<!-- ================================================================
+     MAIN PAGE CONTENT
+     ================================================================ -->
+<main id="main-content">
+
+<!-- 5.2 HERO -->
+<section id="hero" aria-label="Hero — Mohit and Jyoti Wedding">
+  <div class="hero-bg" id="hero-parallax"></div>
+
+  <!-- Mughal Arch SVG background -->
+  <svg class="hero-arch" viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M80,480 L80,220 Q80,60 280,60 Q480,60 480,220 L480,480" fill="none" stroke="#C9973A" stroke-width="3"/>
+    <path d="M100,480 L100,228 Q100,88 280,88 Q460,88 460,228 L460,480" fill="none" stroke="#C9973A" stroke-width="1" opacity=".5"/>
+    <!-- keystone top -->
+    <path d="M220,65 Q280,30 340,65" fill="none" stroke="#C9973A" stroke-width="2"/>
+    <circle cx="280" cy="38" r="10" fill="none" stroke="#C9973A" stroke-width="2"/>
+    <circle cx="280" cy="38" r="5" fill="#C9973A" opacity=".4"/>
+    <!-- scallop arch detail -->
+    <path d="M80,220 Q100,200 120,220 Q140,200 160,220 Q180,200 200,220 Q220,200 240,220 Q260,200 280,220 Q300,200 320,220 Q340,200 360,220 Q380,200 400,220 Q420,200 440,220 Q460,200 480,220" fill="none" stroke="#C9973A" stroke-width="1.5" opacity=".6"/>
+    <!-- columns -->
+    <rect x="68" y="220" width="24" height="260" rx="4" fill="#C9973A" opacity=".15"/>
+    <rect x="468" y="220" width="24" height="260" rx="4" fill="#C9973A" opacity=".15"/>
+    <!-- bell left -->
+    <ellipse cx="80" cy="180" rx="10" ry="12" fill="none" stroke="#C9973A" stroke-width="2" opacity=".5"/>
+    <line x1="80" y1="168" x2="80" y2="155" stroke="#C9973A" stroke-width="1.5" opacity=".5"/>
+    <!-- bell right -->
+    <ellipse cx="480" cy="180" rx="10" ry="12" fill="none" stroke="#C9973A" stroke-width="2" opacity=".5"/>
+    <line x1="480" y1="168" x2="480" y2="155" stroke="#C9973A" stroke-width="1.5" opacity=".5"/>
+  </svg>
+
+  <!-- Ganesh invocation medallion -->
+  <div class="reveal" style="width:clamp(140px,20vw,180px);height:clamp(140px,20vw,180px);border-radius:50%;background:radial-gradient(circle,#6B1414 0%,#3A0808 100%);border:2px solid rgba(201,151,58,0.6);display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden;box-shadow:0 6px 32px rgba(139,26,26,0.4),0 0 0 4px rgba(201,151,58,0.14);flex-shrink:0">
+    <img src="vecteezy_lord-ganesha-black-silhouette-design_47003381_873/vecteezy_lord-ganesha-black-silhouette-design_47003381.jpg" alt="Shri Ganesha" style="width:88%;height:88%;object-fit:contain;filter:invert(1) sepia(0.9) saturate(2.5) hue-rotate(5deg);mix-blend-mode:screen">
+  </div>
+
+  <p class="blessing reveal">|| श्री गणेशाय नमः ||</p>
+
+  <div class="hero-ornament reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
+
+  <h1 class="couple-names reveal" lang="en">
+    Mohit Kumar Chourasia
+    <span class="couple-amp">&amp;</span>
+    Jyoti Kumari
+  </h1>
+
+  <p class="hero-subtitle reveal">Wedding Invitation</p>
+  <p class="hero-subtitle-hi reveal">निमंत्रण</p>
+
+  <div class="hero-ornament reveal" aria-hidden="true">— ✦ —</div>
+
+  <p class="hero-date reveal">15 February 2027 &nbsp;|&nbsp; <span style="font-family:'Rozha One',serif">सोमवार</span></p>
+
+  <button class="btn reveal" onclick="document.getElementById('section-countdown').scrollIntoView({behavior:'smooth'})" style="margin-top:20px">
+    Save the Date
+  </button>
+
+  <span class="scroll-hint" aria-hidden="true">&#8964;</span>
+</section>
+
+<!-- 5.3 THE COUPLE -->
+<div class="sec-tint">
+<div class="sec-wrap">
+  <p class="sec-eyebrow reveal">वर एवं वधू<span class="dot">·</span><span class="en">The Couple</span></p>
+  <h2 class="sec-title reveal" style="font-family:'Rozha One',serif;font-size:clamp(24px,5vw,38px)">परिवार परिचय<br><span style="font-family:'EB Garamond',serif;font-size:.5em;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-style:italic">Meet the Families</span></h2>
+  <div class="sec-divider reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
+
+  <div class="couple-grid">
+    <!-- GROOM CARD -->
+    <div class="couple-card reveal">
+      <p class="card-role">वर / Groom</p>
+      <div class="caric-frame">
+        <img src="photo3.jpg" alt="Mohit Kumar Chourasia" style="width:100%;height:100%;object-fit:cover;object-position:50% 32%;transform:scale(1.96);transform-origin:40% 50%">
+      </div>
+      <h3 class="card-name">Mohit Kumar Chourasia</h3>
+      <p class="card-name-hi">आयुष्मान् मोहित कुमार</p>
+      <ul class="bio-list" aria-label="Groom's family details">
+        <li>
+          <span class="bio-key">सुपौत्र</span><span class="bio-val">स्व. चंद्रिका प्रसाद चौरसिया<br>स्व. राजेश्वरी देवी</span>
+          <span class="bio-hi-line"><span class="bio-hi-key">Grandson of:</span><span class="bio-hi-val">Late Chandrika Prasad Chourasia<br>Late Rajeshwari Devi</span></span>
+        </li>
+        <li>
+          <span class="bio-key">सुपुत्र</span><span class="bio-val">दीपक प्रसाद<br>सरिता देवी</span>
+          <span class="bio-hi-line"><span class="bio-hi-key">Son of:</span><span class="bio-hi-val">Deepak Prasad<br>Sarita Devi</span></span>
+        </li>
+        <li>
+          <span class="bio-key">पता</span><span class="bio-val">केन्दुआ बाजार, पो.- कुसुंडा, धनबाद (झारखण्ड)</span>
+          <span class="bio-hi-line">Kendua Bazar, PO- Kusunda, Dhanbad (Jharkhand)</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- BRIDE CARD -->
+    <div class="couple-card reveal">
+      <p class="card-role">वधू / Bride</p>
+      <div class="caric-frame">
+        <img src="photo2.jpg" alt="Jyoti Kumari" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%">
+      </div>
+      <h3 class="card-name">Jyoti Kumari</h3>
+      <p class="card-name-hi">आयुष्मति कुमारी ज्योति</p>
+      <ul class="bio-list" aria-label="Bride's family details">
+        <li>
+          <span class="bio-key">सुपौत्री</span><span class="bio-val">स्व. लाल मोहन चौरसिया<br>स्व. इंद्रा देवी</span>
+          <span class="bio-hi-line"><span class="bio-hi-key">Granddaughter of:</span><span class="bio-hi-val">Late Lal Mohan Chourasia<br>Late Indra Devi</span></span>
+        </li>
+        <li>
+          <span class="bio-key">सुपुत्री</span><span class="bio-val">स्व. पंचानंद चौरसिया<br>श्री माधुरी देवी</span>
+          <span class="bio-hi-line"><span class="bio-hi-key">Daughter of:</span><span class="bio-hi-val">Late Panchanand Chourasia<br>Sri Madhuri Devi</span></span>
+        </li>
+        <li>
+          <span class="bio-key">पता</span><span class="bio-val">पोचारी, बाघमारा, धनबाद (झारखण्ड)</span>
+          <span class="bio-hi-line">Pochari, Baghmara, Dhanbad (Jharkhand)</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 5.4 COUNTDOWN -->
+<div id="section-countdown" aria-label="Countdown to Wedding">
+  <div style="max-width:880px;margin:0 auto;text-align:center;padding:72px 24px">
+    <p class="sec-eyebrow reveal" style="color:var(--gold-lt)">उलटी गिनती<span class="dot">·</span><span class="en">Countdown</span></p>
+    <h2 class="sec-title reveal" style="color:#FFF8E7">शादी में बस…<br><span style="font-family:'Great Vibes',cursive;font-size:1.1em;color:var(--gold-lt)">days to go</span></h2>
+    <div class="sec-divider reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
+    <div class="countdown-row" id="cd-row" aria-live="polite" aria-atomic="true">
+      <div class="cd-unit reveal"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">Days<span class="hi">दिन</span></span></div>
+      <div class="cd-unit reveal"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Hours<span class="hi">घंटे</span></span></div>
+      <div class="cd-unit reveal"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Minutes<span class="hi">मिनट</span></span></div>
+      <div class="cd-unit reveal"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Seconds<span class="hi">सेकंड</span></span></div>
+    </div>
+    <p id="just-married" aria-live="polite">Just Married 💍<br><span style="font-family:'Rozha One',serif;font-size:.5em;opacity:.8">विवाह बंधन में बंध गए</span></p>
+  </div>
+</div>
+
+<!-- 5.5 VENUE DETAILS -->
+<div class="sec-wrap">
+  <p class="sec-eyebrow reveal">विवाह स्थल<span class="dot">·</span><span class="en">Venue &amp; Details</span></p>
+  <h2 class="sec-title reveal">Jain Milan, Dhanbad</h2>
+  <div class="sec-divider reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
+
+  <div class="venue-info-block reveal">
+    <div class="venue-info-row">
+      <span class="v-icon" aria-hidden="true">📅</span>
+      <div>
+        <p class="v-val">Monday, 15 Feb 2027</p>
+        <span class="hi">सोमवार, 15 फरवरी 2027</span>
+      </div>
+    </div>
+    <div class="venue-info-row">
+      <span class="v-icon" aria-hidden="true">🕖</span>
+      <div>
+        <p class="v-val">7:00 PM IST</p>
+        <span class="hi">संध्या 7 बजे से</span>
+      </div>
+    </div>
+    <div class="venue-info-row">
+      <span class="v-icon" aria-hidden="true">📍</span>
+      <div>
+        <p class="v-val">Jain Milan <span class="hi" style="display:inline;font-size:.85em">· जैन मिलन</span></p>
+        <span class="en-sub">Jain Milan, Near Shakti mandir — Jora Phatak Road, Dhanbad (Jharkhand)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="venue-btn-row reveal">
+    <button class="btn" onclick="downloadICS()" aria-label="Add all events to calendar">
+      📅 Add to Calendar
+    </button>
+    <a class="btn btn-ghost" href="https://maps.app.goo.gl/VqkYeCneLn6xkxSU8?g_st=aw" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Jain Milan on Google Maps">
+      📍 Get Directions
+    </a>
+  </div>
+
+</div>
+
+<!-- 5.6 EVENTS TIMELINE -->
+<div class="sec-tint">
+<div class="sec-wrap">
+  <p class="sec-eyebrow reveal">वैवाहिक कार्यक्रम<span class="dot">·</span><span class="en">Wedding Events</span></p>
+  <h2 class="sec-title reveal">Functions &amp; Schedule</h2>
+  <div class="sec-divider reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
+
+  <ol class="timeline" aria-label="Wedding event schedule" style="list-style:none">
+    <!-- Event 1 -->
+    <li class="tl-item reveal">
+      <div class="tl-marker" aria-hidden="true">1</div>
+      <div class="tl-card">
+        <h3 class="tl-name-hi">मटकोर / मांडपाच्छादन</h3>
+        <p class="tl-name-en">Matkor / Mandpachadn</p>
+        <div class="tl-meta">
+          <div class="tl-row"><span class="tl-icon" aria-hidden="true">📅</span>
+            <span>शनिवार, 13 फरवरी 2027<span class="en-sub">Saturday, 13 Feb 2027</span></span>
+          </div>
+        </div>
+      </div>
+    </li>
+    <!-- Event 2 -->
+    <li class="tl-item reveal">
+      <div class="tl-marker" aria-hidden="true">2</div>
+      <div class="tl-card">
+        <h3 class="tl-name-hi">हल्दी कलश / देवपूजन, धृतहारी</h3>
+        <p class="tl-name-en">Haldi / Dev Pujan, Dhritahari</p>
+        <div class="tl-meta">
+          <div class="tl-row"><span class="tl-icon" aria-hidden="true">📅</span>
+            <span>रविवार, 14 फरवरी 2027<span class="en-sub">Sunday, 14 Feb 2027</span></span>
+          </div>
+        </div>
+      </div>
+    </li>
+    <!-- Event 3 -->
+    <li class="tl-item reveal">
+      <div class="tl-marker" aria-hidden="true">3</div>
+      <div class="tl-card">
+        <h3 class="tl-name-hi">शुभ विवाह एवं प्रीतिभोज</h3>
+        <p class="tl-name-en">Wedding / Reception</p>
+        <div class="tl-meta">
+          <div class="tl-row"><span class="tl-icon" aria-hidden="true">📅</span>
+            <span>सोमवार, 15 फरवरी 2027<span class="en-sub">Monday, 15 Feb 2027</span></span>
+          </div>
+          <div class="tl-row"><span class="tl-icon" aria-hidden="true">🕖</span>
+            <span>संध्या 7 बजे से<span class="en-sub">7:00 PM IST onwards</span></span>
+          </div>
+          <div class="tl-row"><span class="tl-icon" aria-hidden="true">📍</span>
+            <span>जैन मिलन, जोड़ाफाटक रोड, धनबाद<span class="en-sub">Jain Milan, Jora Phatak Road, Dhanbad</span></span>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
+</div>
+</div>
+
+<!-- 5.7 PHOTO ALBUM -->
+<div class="sec-wrap">
+  <p class="sec-eyebrow reveal">हमारा संगम<span class="dot">·</span><span class="en">Our Manifestation</span></p>
+  <div class="sec-divider reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
+
+  <div class="album-anim-outer" id="album-anim-outer">
+    <!-- Groom + Bride duo -->
+    <div class="album-anim-grid">
+      <div class="album-anim-card anim-groom" data-idx="0" onclick="openLightbox(0)" role="button" tabindex="0" aria-label="Open groom photo">
+        <img src="photo1.jpg" alt="Mohit Kumar Chourasia — groom portrait" style="object-position:50% 15%">
+      </div>
+      <div class="album-anim-card anim-bride" data-idx="1" onclick="openLightbox(1)" role="button" tabindex="0" aria-label="Open bride photo">
+        <img src="photo4.jpg" alt="Jyoti Kumari — bride portrait" style="object-position:50% 20%">
+      </div>
+    </div>
+    <!-- Couple erupts on top -->
+    <div class="album-couple-overlay">
+      <div class="album-couple-card" id="anim-couple">
+        <img src="photo5.jpg" alt="Mohit Kumar Chourasia and Jyoti Kumari" style="object-position:50% 35%;transform:scale(1.1)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close lightbox">✕</button>
+  <img id="lightbox-img" src="" alt="Wedding photo">
+  <div class="lb-row">
+    <button class="lb-btn" onclick="lbPrev()" aria-label="Previous photo">&#8592;</button>
+    <span class="lb-counter" id="lb-counter">1 / 2</span>
+    <button class="lb-btn" onclick="lbNext()" aria-label="Next photo">&#8594;</button>
+  </div>
+</div>
+
+
+<!-- 5.8 FOOTER -->
+<footer id="footer" aria-label="Footer">
+  <!-- Radha Krishna background -->
+  <img src="vecteezy_traditional-indian-mythological-radha-and-krishna-silhouette_87415470/vecteezy_traditional-indian-mythological-radha-and-krishna-silhouette_87415470.jpg" alt="" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:invert(1) sepia(0.5) saturate(1.5);mix-blend-mode:screen;opacity:0.22;z-index:0;pointer-events:none">
+
+  <h2 class="couple-names reveal">M &amp;&nbsp;&nbsp;J</h2>
+  <p class="hero-date reveal">15 February 2027 · <span style="font-family:'Rozha One',serif">सोमवार</span></p>
+  <p class="footer-venue reveal"><span style="font-family:'Rozha One',serif">जैन मिलन, जोड़ाफाटक रोड, धनबाद</span> | Jain Milan, Dhanbad</p>
+
+  <p class="footer-msg reveal">
+    With hearts full of joy and blessings of our families,<br>
+    <strong>Mohit</strong> &amp; <strong>Jyoti</strong><br>
+    joyfully invite you to witness the beginning of their forever.
+    <span style="font-family:'Noto Serif Devanagari',serif;font-weight:500;font-size:clamp(18px,4.2vw,24px);display:block;margin-top:14px;color:rgba(232,200,122,.88);line-height:2;letter-spacing:0.5px">हर्ष और परिवारों के आशीर्वाद से परिपूर्ण हृदय के साथ,<br>मोहित एवं ज्योति,<br>आपको अपने शाश्वत बंधन की शुरुआत का साक्षी बनने हेतु सादर आमंत्रित करते हैं।</span>
+  </p>
+
+  <div class="footer-btn-row reveal">
+    <a class="btn btn-gold"
+       href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Jyoti%20Kumari%20and%20Mohit%20Kumar%20Chourasia."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="RSVP on WhatsApp">
+      💬 RSVP on WhatsApp
+    </a>
+    <button class="btn" onclick="releaseLanterns()" aria-label="Release wish lanterns">
+      🪔 Release a Wish Lantern
+    </button>
+  </div>
+
+  <p class="footer-copy reveal">
+    || श्री गणेशाय नमः || &nbsp;·&nbsp; Mohit Kumar Chourasia &amp; Jyoti Kumari &nbsp;·&nbsp; 15.02.2027
+  </p>
+</footer>
+
+</main><!-- /main -->
+
+<!-- 5.9 PAPER PLANE LAYER -->
+<svg id="plane-layer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <path id="plane-base-path" fill="none" stroke="#C9973A" stroke-width="1.5"
+        stroke-dasharray="3 14" stroke-opacity="0.4"/>
+  <path id="plane-trail-path" fill="none" stroke="#C9973A" stroke-width="1.5"
+        stroke-dasharray="12 6" stroke-opacity="0.65"/>
+  <g id="plane-icon" transform="translate(0,0) rotate(0)">
+    <!-- paper plane SVG ~68px wide -->
+    <svg x="-34" y="-24" width="68" height="48" viewBox="0 0 68 48" opacity="0.6">
+      <polygon points="0,24 68,0 50,48" fill="#C9973A"/>
+      <polygon points="0,24 68,0 50,24" fill="#E8C97A"/>
+      <polygon points="50,24 50,48 32,34" fill="#A07020"/>
+      <!-- tiny heart trail -->
+      <text x="58" y="20" font-size="10" fill="#D4647A" opacity=".8">♥</text>
+    </svg>
+  </g>
+</svg>
+
+<!-- Cursor canvas -->
+<canvas id="cursor-canvas" aria-hidden="true"></canvas>
+
+<script>
+/* ================================================================
+   WEDDING INVITE JS
+   Mohit Kumar Chourasia & Jyoti Kumari — 15 Feb 2027
+   ================================================================ */
+
+'use strict';
+
+// ----------------------------------------------------------------
+// ENVELOPE REVEAL
+// ----------------------------------------------------------------
+(function(){
+  var overlay = document.getElementById('reveal-overlay');
+  var opened  = false;
+
+  // prefers-reduced-motion: skip entirely
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    overlay.classList.add('done');
+    document.body.style.overflow='';
+    triggerReveal();
+    return;
+  }
+
+  document.body.style.overflow='hidden';
+
+  function openEnvelope(e){
+    if(e && e.cancelable) e.preventDefault();
+    if(opened) return;
+    opened=true;
+
+    // Pendant disappears
+    var pendant=document.getElementById('env-pendant');
+    if(pendant) pendant.classList.add('burst');
+
+    // 3-D flap folds open
+    var wrap=document.getElementById('env-wrap');
+    if(wrap) wrap.classList.add('open');
+
+    // Burst particles from the pendant position
+    var cx=window.innerWidth/2, cy=window.innerHeight/2;
+    if(pendant){
+      var r=pendant.getBoundingClientRect();
+      cx=r.left+r.width/2; cy=r.top+r.height/2;
+    }
+    var colors=['#F4A022','#E8617A','#E8C97A','#C9973A','#D4647A','#FFCF5C','#FFF0A0'];
+    for(var i=0;i<36;i++){
+      (function(){
+        var p=document.createElement('div');
+        p.className='burst-particle';
+        var angle=Math.random()*Math.PI*2;
+        var dist=70+Math.random()*200;
+        var size=3+Math.random()*7;
+        var dur=(0.8+Math.random()*0.8).toFixed(2);
+        var delay=(Math.random()*0.15).toFixed(2);
+        p.style.cssText=
+          'position:fixed;border-radius:50%;pointer-events:none;z-index:10001;'+
+          'width:'+size+'px;height:'+size+'px;'+
+          'background:'+colors[Math.floor(Math.random()*colors.length)]+';'+
+          'left:'+cx+'px;top:'+cy+'px;'+
+          '--tx:'+(Math.cos(angle)*dist).toFixed(0)+'px;'+
+          '--ty:'+(Math.sin(angle)*dist).toFixed(0)+'px;'+
+          'animation:p-fly '+dur+'s cubic-bezier(0,0,.2,1) '+delay+'s forwards;';
+        document.body.appendChild(p);
+        setTimeout(function(){if(p.parentNode)p.remove();},1600);
+      })();
+    }
+
+    // Fade out immediately on interact — no waiting
+    overlay.classList.add('closing');
+    setTimeout(function(){
+      overlay.classList.add('done');
+      document.body.style.overflow='';
+      triggerReveal();
+    },450);
+  }
+
+  // Listen on the whole overlay — most reliable on mobile
+  overlay.addEventListener('click', openEnvelope);
+  overlay.addEventListener('touchend', openEnvelope, {passive:false});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}
+  });
+})();
+
+// ----------------------------------------------------------------
+// SCROLL REVEAL  (5.13)
+// ----------------------------------------------------------------
+function triggerReveal(){
+  // Start background music when invitation is revealed
+  var bgm=document.getElementById('bgm');
+  if(bgm){bgm.volume=0.45;bgm.play().catch(function(){});}
+
+  var items=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('vis')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        // stagger siblings
+        var parent=e.target.parentElement;
+        var siblings=Array.from(parent.querySelectorAll('.reveal'));
+        var idx=siblings.indexOf(e.target);
+        e.target.style.transitionDelay=(idx*60)+'ms';
+        e.target.classList.add('vis');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  items.forEach(function(el){io.observe(el)});
+}
+// Run reveal for below-fold after page load too
+window.addEventListener('load',triggerReveal);
+
+// ----------------------------------------------------------------
+// HERO PARALLAX  (5.2)
+// ----------------------------------------------------------------
+var heroBg=document.getElementById('hero-parallax');
+window.addEventListener('scroll',function(){
+  if(!heroBg) return;
+  var y=window.scrollY;
+  heroBg.style.transform='translateY('+y*0.35+'px)';
+},{passive:true});
+
+// ----------------------------------------------------------------
+// COUNTDOWN  (5.4)
+// ----------------------------------------------------------------
+(function(){
+  // Fixed IST target — works in every timezone
+  var target=new Date('2027-02-15T19:00:00+05:30').getTime();
+  var dEl=document.getElementById('cd-d');
+  var hEl=document.getElementById('cd-h');
+  var mEl=document.getElementById('cd-m');
+  var sEl=document.getElementById('cd-s');
+  var row=document.getElementById('cd-row');
+  var jm=document.getElementById('just-married');
+
+  function pad(n){return n<10?'0'+n:String(n)}
+
+  function tick(){
+    var now=Date.now();
+    var diff=target-now;
+    if(diff<=0){
+      row.style.display='none';
+      jm.style.display='block';
+      return;
+    }
+    var d=Math.floor(diff/86400000);
+    var h=Math.floor((diff%86400000)/3600000);
+    var mn=Math.floor((diff%3600000)/60000);
+    var s=Math.floor((diff%60000)/1000);
+    if(dEl)dEl.textContent=pad(d);
+    if(hEl)hEl.textContent=pad(h);
+    if(mEl)mEl.textContent=pad(mn);
+    if(sEl)sEl.textContent=pad(s);
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+
+// ----------------------------------------------------------------
+// ICS DOWNLOAD  (5.5)
+// ----------------------------------------------------------------
+function downloadICS(){
+  var ics=[
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Mohit & Jyoti Wedding//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'DTSTART;TZID=Asia/Kolkata:20270213T090000',
+    'DTEND;TZID=Asia/Kolkata:20270213T130000',
+    'SUMMARY:Matkor / Mandpachadn — Mohit & Jyoti Wedding',
+    'LOCATION:Jain Milan\\, Jora Phatak Road\\, Dhanbad\\, Jharkhand 826001',
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    'DTSTART;TZID=Asia/Kolkata:20270214T100000',
+    'DTEND;TZID=Asia/Kolkata:20270214T140000',
+    'SUMMARY:Haldi / Dev Pujan\\, Dhritahari — Mohit & Jyoti Wedding',
+    'LOCATION:Jain Milan\\, Jora Phatak Road\\, Dhanbad\\, Jharkhand 826001',
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    'DTSTART;TZID=Asia/Kolkata:20270215T190000',
+    'DTEND;TZID=Asia/Kolkata:20270215T230000',
+    'SUMMARY:Wedding / Reception — Mohit & Jyoti',
+    'DESCRIPTION:Shubh Vivah evam Pritibhoj — Mohit Kumar Chourasia & Jyoti Kumari',
+    'LOCATION:Shakti mandir - Jain Milan\\, Jora Phatak Road\\, Dhanbad\\, Jharkhand 826001',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  var blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='Mohit_Jyoti_Wedding_2027.ics';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1000);
+}
+
+// ----------------------------------------------------------------
+// PHOTO LIGHTBOX  (5.7)
+// ----------------------------------------------------------------
+var photos=[
+  {src:'photo1.jpg',alt:'Mohit Kumar Chourasia — groom portrait'},
+  {src:'photo4.jpg',alt:'Jyoti Kumari — bride portrait'}
+];
+var lbIdx=0;
+var lb=document.getElementById('lightbox');
+var lbImg=document.getElementById('lightbox-img');
+var lbCnt=document.getElementById('lb-counter');
+var lbTouchX=null;
+
+function openLightbox(idx){
+  lbIdx=idx;
+  lbImg.src=photos[idx].src;
+  lbImg.alt=photos[idx].alt;
+  lbCnt.textContent=(idx+1)+' / '+photos.length;
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+  lbImg.focus();
+}
+function closeLightbox(){
+  lb.classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbNext(){lbIdx=(lbIdx+1)%photos.length;lbImg.src=photos[lbIdx].src;lbImg.alt=photos[lbIdx].alt;lbCnt.textContent=(lbIdx+1)+' / '+photos.length}
+function lbPrev(){lbIdx=(lbIdx-1+photos.length)%photos.length;lbImg.src=photos[lbIdx].src;lbImg.alt=photos[lbIdx].alt;lbCnt.textContent=(lbIdx+1)+' / '+photos.length}
+
+document.addEventListener('keydown',function(e){
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowRight')lbNext();
+  if(e.key==='ArrowLeft')lbPrev();
+});
+lb.addEventListener('touchstart',function(e){lbTouchX=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){
+  if(lbTouchX===null)return;
+  var dx=e.changedTouches[0].clientX-lbTouchX;
+  if(dx>50)lbPrev();
+  else if(dx<-50)lbNext();
+  lbTouchX=null;
+},{passive:true});
+
+// ----------------------------------------------------------------
+// ALBUM ANIMATION — duo slide + couple erupt
+// ----------------------------------------------------------------
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    // skip animation: show everything immediately
+    document.querySelector('.anim-groom').classList.add('al-entered');
+    document.querySelector('.anim-bride').classList.add('al-entered');
+    document.getElementById('anim-couple').classList.add('al-erupted');
+    return;
+  }
+  var outer=document.getElementById('album-anim-outer');
+  var groom=outer.querySelector('.anim-groom');
+  var bride=outer.querySelector('.anim-bride');
+  var couple=document.getElementById('anim-couple');
+  var timers=[];
+
+  function hardReset(){
+    groom.classList.remove('al-entered','al-merging','al-exit');
+    bride.classList.remove('al-entered','al-merging','al-exit');
+    couple.classList.remove('al-erupted','al-exit');
+  }
+
+  function smoothReset(){
+    timers.forEach(clearTimeout); timers=[];
+    // play reverse transitions via al-exit classes
+    groom.classList.add('al-exit');
+    bride.classList.add('al-exit');
+    couple.classList.add('al-exit');
+    // after transition completes, snap back to true initial state
+    timers.push(setTimeout(function(){
+      hardReset();
+    },560));
+  }
+
+  function run(){
+    timers.forEach(clearTimeout); timers=[];
+    hardReset();
+    // Phase 1: slide in + crop expands
+    timers.push(setTimeout(function(){
+      groom.classList.add('al-entered');
+      bride.classList.add('al-entered');
+    },120));
+    // Phase 2: slide toward each other
+    timers.push(setTimeout(function(){
+      groom.classList.add('al-merging');
+      bride.classList.add('al-merging');
+    },1400));
+    // Phase 3: couple erupts
+    timers.push(setTimeout(function(){
+      couple.classList.add('al-erupted');
+    },2050));
+  }
+
+  var obs=new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting) run();
+    else smoothReset();
+  },{threshold:0.35});
+  obs.observe(outer);
+})();
+
+// ----------------------------------------------------------------
+// WISH LANTERNS  (5.8)
+// ----------------------------------------------------------------
+function releaseLanterns(){
+  var emojis=['🪔','🏮','🌟'];
+  for(var i=0;i<3;i++){
+    (function(ii){
+      var el=document.createElement('div');
+      el.className='lantern';
+      el.textContent=emojis[ii];
+      el.style.left=(20+Math.random()*60)+'%';
+      el.style.bottom='80px';
+      el.style.animationDelay=(ii*0.4)+'s';
+      document.body.appendChild(el);
+      setTimeout(function(){el.remove()},5200);
+    })(i);
+  }
+}
+
+// ----------------------------------------------------------------
+// PETALS  (5.10)
+// ----------------------------------------------------------------
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var isMobile=window.innerWidth<600;
+  var count=isMobile?10:18;
+  var colors=['#F4A022','#E8617A','#F4A022','#FFCF5C','#D4647A'];
+  for(var i=0;i<count;i++){
+    var p=document.createElement('div');
+    p.className='petal';
+    var size=8+Math.random()*8;
+    var color=colors[Math.floor(Math.random()*colors.length)];
+    p.style.cssText=[
+      'left:'+(Math.random()*100)+'%',
+      'width:'+size+'px',
+      'height:'+(size*0.7)+'px',
+      'background:'+color,
+      'animation-duration:'+(8+Math.random()*8)+'s',
+      'animation-delay:-'+(Math.random()*10).toFixed(1)+'s',
+      'opacity:'+(0.5+Math.random()*0.4)
+    ].join(';');
+    document.body.appendChild(p);
+  }
+})();
+
+// ----------------------------------------------------------------
+// GLITTER SPARKLES  (5.11)
+// ----------------------------------------------------------------
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(var i=0;i<28;i++){
+    var g=document.createElement('div');
+    g.className='glitter';
+    g.style.cssText=[
+      'left:'+(Math.random()*100)+'%',
+      'top:'+(Math.random()*100)+'%',
+      'animation-duration:'+(2+Math.random()*4)+'s',
+      'animation-delay:'+(Math.random()*5)+'s'
+    ].join(';');
+    document.body.appendChild(g);
+  }
+})();
+
+// ----------------------------------------------------------------
+// CANDLE FLAME CURSOR TRAIL  (5.12)
+// ----------------------------------------------------------------
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var canvas=document.getElementById('cursor-canvas');
+  var ctx=canvas.getContext('2d');
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var W=0,H=0;
+  var trail=[];         // {x,y,age} — age 0=newest 1=oldest
+  var maxTrail=22;
+  var rafRunning=false;
+  var idleTimer=null;
+  var globalAlpha=0;    // fades in on first move, fades out on idle
+  var flicker=1;        // 0.85–1.15 randomness each frame
+
+  function resize(){
+    W=window.innerWidth;H=window.innerHeight;
+    canvas.width=W*dpr;canvas.height=H*dpr;
+    canvas.style.width=W+'px';canvas.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  window.addEventListener('resize',resize,{passive:true});
+
+  // Desktop mouse trail
+  document.addEventListener('mousemove',function(e){
+    trail.push({x:e.clientX,y:e.clientY,age:0});
+    if(trail.length>maxTrail)trail.shift();
+    if(globalAlpha<1)globalAlpha=Math.min(1,globalAlpha+0.12);
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(function(){
+      // fade out
+      var fadeInt=setInterval(function(){
+        globalAlpha=Math.max(0,globalAlpha-0.03);
+        if(globalAlpha<=0)clearInterval(fadeInt);
+      },30);
+    },2000);
+    if(!rafRunning){rafRunning=true;requestAnimationFrame(drawCandle);}
+  },{passive:true});
+
+  // Mobile tap ripple
+  document.addEventListener('touchstart',function(e){
+    var t=e.touches[0];
+    var rx=t.clientX,ry=t.clientY;
+    var startTs=null;
+    function ripple(ts){
+      if(!startTs)startTs=ts;
+      var prog=Math.min(1,(ts-startTs)/650);
+      ctx.clearRect(0,0,W,H);
+      // double ring ripple
+      var r1=prog*72,r2=prog*44;
+      [r1,r2].forEach(function(r,i){
+        ctx.beginPath();
+        ctx.arc(rx,ry,r,0,Math.PI*2);
+        ctx.strokeStyle='rgba(244,160,34,'+(0.6*(1-prog)*(i===0?0.6:1))+')';
+        ctx.lineWidth=i===0?1.5:2.5;
+        ctx.stroke();
+      });
+      // small flame at tap point
+      drawFlame(ctx,rx,ry-r2*0.3,r2*0.3,globalAlpha);
+      if(prog<1)requestAnimationFrame(ripple);
+    }
+    requestAnimationFrame(ripple);
+  },{passive:true});
+
+  function drawFlame(c,fx,fy,size,ga){
+    // Candle flame shape: teardrop pointing upward
+    var s=size*(0.9+Math.random()*0.2)*flicker;
+    // outer warm glow
+    var og=c.createRadialGradient(fx,fy,0,fx,fy,s*2.6);
+    og.addColorStop(0,'rgba(255,200,60,'+(0.18*ga)+')');
+    og.addColorStop(0.5,'rgba(240,120,20,'+(0.1*ga)+')');
+    og.addColorStop(1,'rgba(200,60,0,0)');
+    c.beginPath();c.arc(fx,fy,s*2.6,0,Math.PI*2);
+    c.fillStyle=og;c.fill();
+
+    // mid flame body
+    c.save();
+    c.translate(fx,fy);
+    c.beginPath();
+    c.moveTo(0,s);
+    c.bezierCurveTo(s*0.55,s*0.3, s*0.5,-s*0.5, 0,-s*1.4*(0.95+Math.random()*0.1));
+    c.bezierCurveTo(-s*0.5,-s*0.5, -s*0.55,s*0.3, 0,s);
+    var mg=c.createLinearGradient(0,s,0,-s*1.4);
+    mg.addColorStop(0,'rgba(200,60,0,'+(0.5*ga)+')');
+    mg.addColorStop(0.3,'rgba(240,120,10,'+(0.6*ga)+')');
+    mg.addColorStop(0.65,'rgba(255,200,60,'+(0.65*ga)+')');
+    mg.addColorStop(1,'rgba(255,250,220,'+(0.4*ga)+')');
+    c.fillStyle=mg;c.fill();
+
+    // bright core
+    var cg=c.createRadialGradient(0,s*0.1,0,0,s*0.1,s*0.5);
+    cg.addColorStop(0,'rgba(255,255,220,'+(0.7*ga)+')');
+    cg.addColorStop(1,'rgba(255,200,60,0)');
+    c.beginPath();c.arc(0,s*0.1,s*0.5,0,Math.PI*2);
+    c.fillStyle=cg;c.fill();
+    c.restore();
+  }
+
+  function drawCandle(){
+    ctx.clearRect(0,0,W,H);
+    if(globalAlpha<=0){rafRunning=false;return;}
+
+    // Update flicker each frame
+    flicker=0.88+Math.random()*0.26;
+
+    // Age trail points
+    trail.forEach(function(pt){pt.age+=0.055});
+    trail=trail.filter(function(pt){return pt.age<1});
+
+    // Draw trail — small dimming sparks
+    for(var i=0;i<trail.length;i++){
+      var pt=trail[i];
+      var progress=i/trail.length;  // 0=oldest 1=newest
+      var a=(1-pt.age)*progress*globalAlpha;
+      var r=3+progress*8;
+      var sc=ctx.createRadialGradient(pt.x,pt.y,0,pt.x,pt.y,r);
+      sc.addColorStop(0,'rgba(255,200,80,'+Math.min(0.6,a)+')');
+      sc.addColorStop(0.5,'rgba(240,120,20,'+Math.min(0.3,a*0.5)+')');
+      sc.addColorStop(1,'rgba(200,60,0,0)');
+      ctx.beginPath();ctx.arc(pt.x,pt.y,r,0,Math.PI*2);
+      ctx.fillStyle=sc;ctx.fill();
+    }
+
+    // Draw main flame at newest trail point
+    if(trail.length>0){
+      var last=trail[trail.length-1];
+      drawFlame(ctx,last.x,last.y,14,globalAlpha);
+    }
+
+    requestAnimationFrame(drawCandle);
+  }
+})();
+
+// ----------------------------------------------------------------
+// PAPER PLANE  (5.9)
+// ----------------------------------------------------------------
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+
+  var layer    =document.getElementById('plane-layer');
+  var basePath =document.getElementById('plane-base-path');
+  var trailPath=document.getElementById('plane-trail-path');
+  var planeIcon=document.getElementById('plane-icon');
+  var pathD='';
+  var totalLen=0;
+  var pts=[];
+
+  function buildPath(){
+    var W=window.innerWidth;
+    var H=document.body.scrollHeight;
+    layer.setAttribute('height',H);
+
+    // S-curve: 5 anchor points zig-zagging 10%–90% of W
+    var anchors=[
+      [W*0.5, H*0.02],
+      [W*0.85,H*0.18],
+      [W*0.12,H*0.36],
+      [W*0.88,H*0.55],
+      [W*0.10,H*0.73],
+      [W*0.80,H*0.90],
+      [W*0.5, H*0.98]
+    ];
+
+    // Build cubic bezier path
+    var d='M '+anchors[0][0]+' '+anchors[0][1];
+    for(var i=1;i<anchors.length;i++){
+      var p0=anchors[i-1],p1=anchors[i];
+      var cpx=(p0[0]+p1[0])/2,cpy0=p0[1],cpy1=p1[1];
+      d+=' C '+cpx+' '+cpy0+' '+cpx+' '+cpy1+' '+p1[0]+' '+p1[1];
+    }
+    pathD=d;
+    basePath.setAttribute('d',d);
+    trailPath.setAttribute('d',d);
+
+    // Cache length
+    basePath.setAttribute('d',d);
+    totalLen=basePath.getTotalLength()||1;
+    // Build point cache for smooth tangent
+    pts=[];
+    var step=Math.max(1,Math.floor(totalLen/400));
+    for(var l=0;l<=totalLen;l+=step){
+      pts.push(basePath.getPointAtLength(l));
+    }
+  }
+
+  function updatePlane(){
+    if(!totalLen)return;
+    var scrollY=window.scrollY;
+    var maxScroll=Math.max(1,document.body.scrollHeight-window.innerHeight);
+    var fraction=Math.min(1,scrollY/maxScroll);
+    // plane sits 42% down screen, map scroll to path
+    var len=fraction*totalLen;
+    var pt=basePath.getPointAtLength(len);
+    var pt2=basePath.getPointAtLength(Math.min(totalLen,len+6));
+    var angle=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;
+
+    planeIcon.setAttribute('transform',
+      'translate('+pt.x+','+pt.y+') rotate('+angle+')');
+
+    // trail: draw up to current length
+    var trailD='';
+    if(pts.length>1){
+      var maxIdx=Math.floor(fraction*(pts.length-1));
+      trailD='M '+pts[0].x+' '+pts[0].y;
+      for(var i=1;i<=maxIdx;i++)trailD+=' L '+pts[i].x+' '+pts[i].y;
+    }
+    trailPath.setAttribute('d',trailD||'');
+  }
+
+  window.addEventListener('scroll',updatePlane,{passive:true});
+
+  var ro=new ResizeObserver(function(){buildPath();updatePlane()});
+  ro.observe(document.body);
+  window.addEventListener('load',function(){buildPath();updatePlane()});
+  buildPath();updatePlane();
+})();
+</script>
+
+<!-- Background music — starts when invitation is revealed -->
+<audio id="bgm" src="Vaseegara-X-Zara-zara-Instrumental.mp3" loop preload="none"></audio>
+</body>
+</html>
