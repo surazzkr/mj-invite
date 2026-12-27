@@ -306,6 +306,25 @@ html,body{font-family:'EB Garamond',serif;background:#666}
   font-family:'Cinzel Decorative',serif;font-size:11pt;
   color:var(--gold);letter-spacing:2px;
 }
+.p4-qr-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:3mm;margin-top:6mm;
+}
+.p4-qr-frame{
+  padding:3mm;
+  border:1px solid rgba(201,151,58,.45);
+  border-radius:3mm;
+  background:rgba(255,248,235,.18);
+  box-shadow:0 0 8mm rgba(201,151,58,.15);
+}
+.p4-qr-wrap img{
+  width:44mm;height:44mm;display:block;
+  filter:sepia(1) hue-rotate(315deg) saturate(3.5) brightness(0.78);
+  mix-blend-mode:multiply;
+}
+.p4-qr-label{
+  font-family:'EB Garamond',serif;font-size:8pt;
+  color:var(--gold);opacity:.75;letter-spacing:1.5px;text-transform:uppercase;
+}
 
 /* ================================================================
    PETALS
@@ -424,7 +443,7 @@ html,body{font-family:'EB Garamond',serif;background:#666}
   <!-- Left maroon panel -->
   <div class="p1-left">
     <!-- Ganesh image -->
-    <img src="vecteezy_lord-ganesha-black-silhouette-design_47003381_873/vecteezy_lord-ganesha-black-silhouette-design_47003381.jpg" alt="Shri Ganesha" style="height:60mm;width:auto;margin-bottom:4mm;filter:invert(1) sepia(0.9) saturate(2.5) hue-rotate(5deg);mix-blend-mode:screen">
+    <img src="ganesha.jpg" alt="Shri Ganesha" style="height:60mm;width:auto;margin-bottom:4mm;filter:invert(1) sepia(0.9) saturate(2.5) hue-rotate(5deg);mix-blend-mode:screen">
     <!-- Arch SVG -->
     <svg viewBox="0 0 200 160" width="105" style="margin-bottom:5mm;opacity:.65" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M28,160 L28,78 Q28,18 100,18 Q172,18 172,78 L172,160" fill="none" stroke="#E8C97A" stroke-width="2.5"/>
@@ -571,7 +590,7 @@ html,body{font-family:'EB Garamond',serif;background:#666}
   </svg>
 
   <!-- Radha Krishna decorative -->
-  <img src="vecteezy_traditional-indian-mythological-radha-and-krishna-silhouette_87415470/vecteezy_traditional-indian-mythological-radha-and-krishna-silhouette_87415470.jpg" alt="Radha Krishna" style="position:absolute;top:8mm;left:8mm;right:8mm;bottom:8mm;width:calc(100% - 16mm);height:calc(100% - 16mm);object-fit:cover;border-radius:10mm;filter:sepia(1) hue-rotate(320deg) saturate(3.5) brightness(0.72);mix-blend-mode:multiply;opacity:0.35;z-index:2">
+  <img src="radha-krishna.jpg" alt="Radha Krishna" style="position:absolute;top:8mm;left:8mm;right:8mm;bottom:8mm;width:calc(100% - 16mm);height:calc(100% - 16mm);object-fit:cover;border-radius:10mm;filter:sepia(1) hue-rotate(320deg) saturate(3.5) brightness(0.72);mix-blend-mode:multiply;opacity:0.35;z-index:2">
 
   <div class="p3-wrap">
     <!-- Events -->
@@ -691,8 +710,14 @@ html,body{font-family:'EB Garamond',serif;background:#666}
     <div class="p4-mj">M &amp; J</div>
     <p class="p4-daterow">15 February 2027 &nbsp;·&nbsp; <span class="p4-day">सोमवार</span></p>
     <div class="p4-divider"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
-    <p class="p4-hi">हर्ष और परिवारों के आशीर्वाद से परिपूर्ण हृदय के साथ,<br>मोहित कुमार चौरसिया एवं ज्योति कुमारी,<br>आपको अपने शाश्वत बंधन की शुरुआत का साक्षी बनने हेतु सादर आमंत्रित करते हैं।</p>
-    <p class="p4-en">With hearts full of joy and blessings of our families,<br>Mohit Kumar Chourasia &amp; Jyoti Kumari<br>joyfully invite you to witness the beginning of their forever.</p>
+    <p class="p4-hi">हर्ष और परिवारों के आशीर्वाद से परिपूर्ण हृदय के साथ,<br>मोहित एवं ज्योति,<br>आपको अपने शाश्वत बंधन की शुरुआत का साक्षी बनने हेतु सादर आमंत्रित करते हैं।</p>
+    <p class="p4-en">With hearts full of joy and blessings of our families,<br>Mohit &amp; Jyoti<br>joyfully invite you to witness the beginning of their forever.</p>
+    <div class="p4-qr-wrap">
+      <div class="p4-qr-frame">
+        <img src="adfreeqr-code.svg" alt="QR Code — Open Digital Invitation">
+      </div>
+      <span class="p4-qr-label">Scan to open digital invitation</span>
+    </div>
   </div>
 </div>
 
