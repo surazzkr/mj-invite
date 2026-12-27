@@ -160,14 +160,6 @@ body::before{
   100%{opacity:1;transform:rotateX(-185deg)}
 }
 
-/* Crease line where flap meets body */
-.env-flap-crease{
-  position:absolute;
-  top:48%;left:0;right:0;
-  height:1px;
-  background:rgba(170,120,55,0.22);
-  z-index:3;pointer-events:none;
-}
 
 /* MJ pendant — centred on the hanging tag in the image (~58% from top) */
 .env-pendant{
@@ -930,9 +922,6 @@ body::before{
       </svg>
     </div>
 
-    <!-- Crease line where flap meets body -->
-    <div class="env-flap-crease"></div>
-
     <!-- MJ monogram over pendant tag -->
     <div class="env-pendant" id="env-pendant">
       <img src="mj.svg" class="env-mj-seal" alt="MJ" loading="eager" fetchpriority="high">
@@ -1230,12 +1219,6 @@ body::before{
   </p>
 
   <div class="footer-btn-row reveal">
-    <a class="btn btn-gold"
-       href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Jyoti%20Kumari%20and%20Mohit%20Kumar%20Chourasia."
-       target="_blank" rel="noopener noreferrer"
-       aria-label="RSVP on WhatsApp">
-      💬 RSVP on WhatsApp
-    </a>
     <button class="btn" onclick="releaseLanterns()" aria-label="Release wish lanterns">
       🪔 Release a Wish Lantern
     </button>
