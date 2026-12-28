@@ -3,7 +3,7 @@
 <head>
 <!--
   ================================================================
-  WEDDING INVITATION: Mohit Kumar Chourasia & Jyoti Kumari
+  WEDDING INVITATION: Mohit Chourasia & Jyoti Chourasia
   Date    : 15 February 2027 (Monday) | 7:00 PM IST
   Venue   : Jain Milan, Shakti mandir - Jain Milan,
             Jora Phatak Road, Dhanbad, Jharkhand 826001
@@ -104,6 +104,51 @@ body::before{
 }
 #reveal-overlay.closing{opacity:0;transition:opacity 0.45s ease;pointer-events:none}
 #reveal-overlay.done{display:none;pointer-events:none}
+
+/* AUTO-SCROLL ARROWS */
+#as-btn-up,#as-btn-down{
+  position:fixed;right:20px;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--maroon);border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:1000;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s ease;
+  box-shadow:0 4px 20px rgba(139,26,26,.4);
+  -webkit-tap-highlight-color:transparent;
+}
+#as-btn-up{top:20px}
+#as-btn-down{bottom:20px}
+#as-btn-up.as-show,#as-btn-down.as-show{opacity:1;pointer-events:auto}
+#as-btn-up.as-show{animation:as-bounce-up 1.6s ease-in-out infinite}
+#as-btn-down.as-show{animation:as-bounce-down 1.6s ease-in-out infinite}
+#as-btn-up svg,#as-btn-down svg{width:20px;height:20px;fill:none;stroke:var(--gold-lt);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes as-bounce-up{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes as-bounce-down{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+/* Speed control */
+#as-speed-ctrl{
+  position:fixed;bottom:72px;right:20px;
+  display:flex;flex-direction:column;align-items:center;
+  background:var(--maroon);border:2px solid var(--gold);
+  border-radius:28px;padding:4px;gap:1px;
+  z-index:1000;opacity:0;pointer-events:none;
+  transition:opacity .35s ease;
+  box-shadow:0 4px 20px rgba(139,26,26,.4);
+}
+#as-speed-ctrl.as-show{opacity:1;pointer-events:auto}
+#as-speed-ctrl button{
+  width:34px;height:34px;border-radius:50%;
+  background:transparent;border:none;
+  color:var(--gold-lt);font-size:20px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+#as-speed-ctrl button:active{background:rgba(255,255,255,.12)}
+#as-speed-label{
+  font-family:'Cinzel Decorative',serif;font-size:13px;
+  color:var(--gold);letter-spacing:.5px;padding:2px 0;
+  min-width:32px;text-align:center;
+}
 
 /* Envelope image card — portrait, natural size */
 .env-wrap{
@@ -365,13 +410,13 @@ body::before{
 }
 .bio-list li{padding:3px 0;border-bottom:1px solid rgba(201,151,58,.1);display:flex;flex-wrap:wrap;align-items:flex-start}
 .bio-list li:last-child{border-bottom:none}
-.bio-key{color:var(--gold);font-weight:600;margin-right:4px;font-family:'Yatra One',serif;flex-shrink:0}
+.bio-key{color:var(--gold);font-weight:600;margin-right:8px;min-width:54px;font-family:'Yatra One',serif;flex-shrink:0}
 .bio-val{flex:1;min-width:0}
 .bio-hi-line{
-  font-family:'EB Garamond',serif;font-size:14px;
-  opacity:.72;display:flex;align-items:flex-start;margin-top:1px;font-style:italic;flex:0 0 100%;
+  font-family:'EB Garamond',serif;font-size:16px;
+  opacity:.88;display:flex;align-items:flex-start;margin-top:1px;font-style:italic;flex:0 0 100%;
 }
-.bio-hi-key{flex-shrink:0;margin-right:3px}
+.bio-hi-key{flex-shrink:0;min-width:54px;margin-right:8px}
 .bio-hi-val{flex:1;min-width:0}
 
 /* ================================================================
@@ -974,9 +1019,9 @@ body::before{
   <div class="hero-ornament reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
 
   <h1 class="couple-names reveal" lang="en">
-    Mohit Kumar Chourasia
+    Mohit Chourasia
     <span class="couple-amp">&amp;</span>
-    Jyoti Kumari
+    Jyoti Chourasia
   </h1>
 
   <p class="hero-subtitle reveal">Wedding Invitation</p>
@@ -1005,22 +1050,22 @@ body::before{
     <div class="couple-card reveal">
       <p class="card-role">वर / Groom</p>
       <div class="caric-frame">
-        <img src="photo3.jpg" alt="Mohit Kumar Chourasia" style="width:100%;height:100%;object-fit:cover;object-position:50% 32%;transform:scale(1.96);transform-origin:40% 50%">
+        <img src="photo3.jpg" alt="Mohit Chourasia" style="width:100%;height:100%;object-fit:cover;object-position:50% 32%;transform:scale(1.96);transform-origin:40% 50%">
       </div>
-      <h3 class="card-name">Mohit Kumar Chourasia</h3>
+      <h3 class="card-name">Mohit Chourasia</h3>
       <p class="card-name-hi">आयुष्मान् मोहित कुमार</p>
       <ul class="bio-list" aria-label="Groom's family details">
         <li>
-          <span class="bio-key">सुपौत्र</span><span class="bio-val">स्व. चंद्रिका प्रसाद चौरसिया<br>स्व. राजेश्वरी देवी</span>
-          <span class="bio-hi-line"><span class="bio-hi-key">Grandson of:</span><span class="bio-hi-val">Late Chandrika Prasad Chourasia<br>Late Rajeshwari Devi</span></span>
+          <span class="bio-key">सुपौत्र</span><span class="bio-val">स्व. राजेश्वरी देवी<br>स्व. चंद्रिका प्रसाद चौरसिया</span>
+          <span class="bio-hi-line"><span class="bio-hi-key">Grandson of:</span><span class="bio-hi-val">Late Rajeshwari Devi<br>Late Chandrika Prasad Chourasia</span></span>
         </li>
         <li>
-          <span class="bio-key">सुपुत्र</span><span class="bio-val">दीपक प्रसाद<br>सरिता देवी</span>
-          <span class="bio-hi-line"><span class="bio-hi-key">Son of:</span><span class="bio-hi-val">Deepak Prasad<br>Sarita Devi</span></span>
+          <span class="bio-key">सुपुत्र</span><span class="bio-val">सरिता देवी<br>दीपक प्रसाद</span>
+          <span class="bio-hi-line"><span class="bio-hi-key">Son of:</span><span class="bio-hi-val">Sarita Devi<br>Deepak Prasad</span></span>
         </li>
         <li>
           <span class="bio-key">पता</span><span class="bio-val">केन्दुआ बाजार, पो.- कुसुंडा, धनबाद (झारखण्ड)</span>
-          <span class="bio-hi-line">Kendua Bazar, PO- Kusunda, Dhanbad (Jharkhand)</span>
+          <span class="bio-hi-line" style="padding-left:62px">Kendua Bazar, PO- Kusunda, Dhanbad (Jharkhand)</span>
         </li>
       </ul>
     </div>
@@ -1029,22 +1074,22 @@ body::before{
     <div class="couple-card reveal">
       <p class="card-role">वधू / Bride</p>
       <div class="caric-frame">
-        <img src="photo2.jpg" alt="Jyoti Kumari" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%">
+        <img src="photo2.jpg" alt="Jyoti Chourasia" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%">
       </div>
-      <h3 class="card-name">Jyoti Kumari</h3>
+      <h3 class="card-name">Jyoti Chourasia</h3>
       <p class="card-name-hi">आयुष्मति कुमारी ज्योति</p>
       <ul class="bio-list" aria-label="Bride's family details">
         <li>
-          <span class="bio-key">सुपौत्री</span><span class="bio-val">स्व. लाल मोहन चौरसिया<br>स्व. इंद्रा देवी</span>
-          <span class="bio-hi-line"><span class="bio-hi-key">Granddaughter of:</span><span class="bio-hi-val">Late Lal Mohan Chourasia<br>Late Indra Devi</span></span>
+          <span class="bio-key">सुपौत्री</span><span class="bio-val">स्व. इंद्रा देवी<br>स्व. लाल मोहन चौरसिया</span>
+          <span class="bio-hi-line"><span class="bio-hi-key">Granddaughter of:</span><span class="bio-hi-val">Late Indra Devi<br>Late Lal Mohan Chourasia</span></span>
         </li>
         <li>
-          <span class="bio-key">सुपुत्री</span><span class="bio-val">स्व. पंचानंद चौरसिया<br>श्री माधुरी देवी</span>
-          <span class="bio-hi-line"><span class="bio-hi-key">Daughter of:</span><span class="bio-hi-val">Late Panchanand Chourasia<br>Sri Madhuri Devi</span></span>
+          <span class="bio-key">सुपुत्री</span><span class="bio-val">श्री माधुरी देवी<br>स्व. पंचानंद चौरसिया</span>
+          <span class="bio-hi-line"><span class="bio-hi-key">Daughter of:</span><span class="bio-hi-val">Sri Madhuri Devi<br>Late Panchanand Chourasia</span></span>
         </li>
         <li>
-          <span class="bio-key">पता</span><span class="bio-val">पोचारी, बाघमारा, धनबाद (झारखण्ड)</span>
-          <span class="bio-hi-line">Pochari, Baghmara, Dhanbad (Jharkhand)</span>
+          <span class="bio-key">पता</span><span class="bio-val">बाघमारा, धनबाद (झारखण्ड)</span>
+          <span class="bio-hi-line" style="padding-left:62px">Baghmara, Dhanbad (Jharkhand)</span>
         </li>
       </ul>
     </div>
@@ -1054,9 +1099,9 @@ body::before{
 
 <!-- 5.4 COUNTDOWN -->
 <div id="section-countdown" aria-label="Countdown to Wedding">
+  <img src="Shiv-Parvati.svg" alt="" aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:90%;width:auto;filter:invert(1) sepia(0.9) saturate(2.5) hue-rotate(5deg);mix-blend-mode:screen;opacity:0.13;pointer-events:none;z-index:0">
   <div style="max-width:880px;margin:0 auto;text-align:center;padding:72px 24px">
-    <p class="sec-eyebrow reveal" style="color:var(--gold-lt)">उलटी गिनती<span class="dot">·</span><span class="en">Countdown</span></p>
-    <h2 class="sec-title reveal" style="color:#FFF8E7">शादी में बस…<br><span style="font-family:'Great Vibes',cursive;font-size:1.1em;color:var(--gold-lt)">days to go</span></h2>
+<h2 class="sec-title reveal" style="color:#FFF8E7">शादी में बस…<br><span style="font-family:'Great Vibes',cursive;font-size:1.1em;color:var(--gold-lt)">days to go</span></h2>
     <div class="sec-divider reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
     <div class="countdown-row" id="cd-row" aria-live="polite" aria-atomic="true">
       <div class="cd-unit reveal"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">Days<span class="hi">दिन</span></span></div>
@@ -1175,16 +1220,16 @@ body::before{
     <!-- Groom + Bride duo -->
     <div class="album-anim-grid">
       <div class="album-anim-card anim-groom" data-idx="0" onclick="openLightbox(0)" role="button" tabindex="0" aria-label="Open groom photo">
-        <img src="photo1.jpg" alt="Mohit Kumar Chourasia — groom portrait" style="object-position:50% 15%">
+        <img src="photo1.jpg" alt="Mohit Chourasia — groom portrait" style="object-position:50% 15%">
       </div>
       <div class="album-anim-card anim-bride" data-idx="1" onclick="openLightbox(1)" role="button" tabindex="0" aria-label="Open bride photo">
-        <img src="photo4.jpg" alt="Jyoti Kumari — bride portrait" style="object-position:50% 20%">
+        <img src="photo4.jpg" alt="Jyoti Chourasia — bride portrait" style="object-position:50% 20%">
       </div>
     </div>
     <!-- Couple erupts on top -->
     <div class="album-couple-overlay">
       <div class="album-couple-card" id="anim-couple">
-        <img src="photo5.jpg" alt="Mohit Kumar Chourasia and Jyoti Kumari" style="object-position:50% 35%;transform:scale(1.1)">
+        <img src="photo5.jpg" alt="Mohit Chourasia and Jyoti Chourasia" style="object-position:50% 35%;transform:scale(1.1)">
       </div>
     </div>
   </div>
@@ -1205,7 +1250,7 @@ body::before{
 <!-- 5.8 FOOTER -->
 <footer id="footer" aria-label="Footer">
   <!-- Radha Krishna background -->
-  <img src="radha-krishna.jpg" alt="" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:invert(1) sepia(0.5) saturate(1.5);mix-blend-mode:screen;opacity:0.22;z-index:0;pointer-events:none">
+  <img src="radha-krishna.jpg" alt="" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:invert(1) sepia(0.5) saturate(1.5);mix-blend-mode:screen;opacity:0.06;z-index:0;pointer-events:none">
 
   <h2 class="couple-names reveal">M &amp;&nbsp;&nbsp;J</h2>
   <p class="hero-date reveal">15 February 2027 · <span style="font-family:'Rozha One',serif">सोमवार</span></p>
@@ -1225,7 +1270,7 @@ body::before{
   </div>
 
   <p class="footer-copy reveal">
-    || श्री गणेशाय नमः || &nbsp;·&nbsp; Mohit Kumar Chourasia &amp; Jyoti Kumari &nbsp;·&nbsp; 15.02.2027
+    || श्री गणेशाय नमः || &nbsp;·&nbsp; Mohit Chourasia &amp; Jyoti Chourasia &nbsp;·&nbsp; 15.02.2027
   </p>
 </footer>
 
@@ -1255,7 +1300,7 @@ body::before{
 <script>
 /* ================================================================
    WEDDING INVITE JS
-   Mohit Kumar Chourasia & Jyoti Kumari — 15 Feb 2027
+   Mohit Chourasia & Jyoti Chourasia — 15 Feb 2027
    ================================================================ */
 
 'use strict';
@@ -1275,6 +1320,9 @@ body::before{
     return;
   }
 
+  // Always start from the very top on every page load
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
   document.body.style.overflow='hidden';
 
   function openEnvelope(e){
@@ -1325,6 +1373,7 @@ body::before{
       overlay.classList.add('done');
       document.body.style.overflow='';
       triggerReveal();
+      setTimeout(function(){ if(window._startAutoScroll) window._startAutoScroll(); }, 900);
     },450);
   }
 
@@ -1366,6 +1415,103 @@ function triggerReveal(){
 }
 // Run reveal for below-fold after page load too
 window.addEventListener('load',triggerReveal);
+
+// ----------------------------------------------------------------
+// AUTO-SCROLL  (5.14)
+// ----------------------------------------------------------------
+window.addEventListener('DOMContentLoaded',function(){
+(function(){
+  var btnUp    = document.getElementById('as-btn-up');
+  var btnDown  = document.getElementById('as-btn-down');
+  var speedCtrl= document.getElementById('as-speed-ctrl');
+  var speedLbl = document.getElementById('as-speed-label');
+  var active   = false;
+  var dir      = 1;    // 1 = down, -1 = up
+  var rafId    = null;
+  var lastTs   = null;
+  var posY     = 0;    // sub-pixel tracked position
+  var html     = document.documentElement;
+  var SPEEDS   = [27, 55, 82, 110, 165]; // px/sec: 0.5×,1×,1.5×,2×,3×
+  var LABELS   = ['0.5×','1×','1.5×','2×','3×'];
+  var spdIdx   = 2;   // default 1.5× = 82px/sec
+  var SPEED    = SPEEDS[spdIdx];
+
+  function setSpeed(idx){
+    spdIdx = Math.max(0, Math.min(SPEEDS.length - 1, idx));
+    SPEED  = SPEEDS[spdIdx];
+    speedLbl.textContent = LABELS[spdIdx];
+  }
+  setSpeed(2); // init label
+
+  function updateBtns(){
+    var atTop    = window.scrollY <= 2;
+    var atBottom = (window.scrollY + window.innerHeight) >= (html.scrollHeight - 4);
+    btnUp.classList.toggle('as-show',    !active && !atTop);
+    btnDown.classList.toggle('as-show',  !active && !atBottom);
+    speedCtrl.classList.toggle('as-show',!active);
+  }
+
+  function tick(ts){
+    if(!active) return;
+    if(lastTs !== null){
+      var maxY = html.scrollHeight - window.innerHeight;
+      posY += (ts - lastTs) / 1000 * SPEED * dir;
+      posY  = Math.max(0, Math.min(maxY, posY));
+      window.scrollTo(0, posY);
+      if((dir === 1 && posY >= maxY - 1) || (dir === -1 && posY <= 1)){
+        active = false; lastTs = null;
+        html.style.scrollBehavior = '';
+        updateBtns(); return;
+      }
+    }
+    lastTs = ts;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start(direction){
+    dir  = (direction !== undefined) ? direction : 1;
+    posY = window.scrollY;
+    active = true;
+    lastTs = null;
+    // disable CSS smooth-scroll while we drive it ourselves
+    html.style.scrollBehavior = 'auto';
+    btnUp.classList.remove('as-show');
+    btnDown.classList.remove('as-show');
+    speedCtrl.classList.remove('as-show');
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function pause(){
+    if(!active) return;
+    active = false;
+    if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+    lastTs = null;
+    html.style.scrollBehavior = '';
+    updateBtns();
+  }
+
+  // Only use wheel / touchstart / keydown — NOT the 'scroll' event,
+  // which fires for our own scrollTo calls and causes false pauses.
+  window.addEventListener('wheel',      function(){ if(active) pause(); }, {passive:true});
+  window.addEventListener('touchstart', function(){ if(active) pause(); }, {passive:true});
+  window.addEventListener('keydown', function(e){
+    if(['ArrowDown','ArrowUp','PageDown','PageUp',' '].indexOf(e.key) !== -1 && active) pause();
+  });
+
+  function addArrowListener(btn, direction){
+    btn.addEventListener('click', function(){ start(direction); });
+    btn.addEventListener('touchend', function(e){ e.preventDefault(); start(direction); }, {passive:false});
+  }
+  addArrowListener(btnUp,   -1);
+  addArrowListener(btnDown,  1);
+
+  document.getElementById('as-spd-up').addEventListener('click', function(){ setSpeed(spdIdx + 1); });
+  document.getElementById('as-spd-dn').addEventListener('click', function(){ setSpeed(spdIdx - 1); });
+
+  window._startAutoScroll = function(){ start(1); };
+})();
+}); // DOMContentLoaded
 
 // ----------------------------------------------------------------
 // HERO PARALLAX  (5.2)
@@ -1438,7 +1584,7 @@ function downloadICS(){
     'DTSTART;TZID=Asia/Kolkata:20270215T190000',
     'DTEND;TZID=Asia/Kolkata:20270215T230000',
     'SUMMARY:Wedding / Reception — Mohit & Jyoti',
-    'DESCRIPTION:Shubh Vivah evam Pritibhoj — Mohit Kumar Chourasia & Jyoti Kumari',
+    'DESCRIPTION:Shubh Vivah evam Pritibhoj — Mohit Chourasia & Jyoti Chourasia',
     'LOCATION:Shakti mandir - Jain Milan\\, Jora Phatak Road\\, Dhanbad\\, Jharkhand 826001',
     'END:VEVENT',
     'END:VCALENDAR'
@@ -1456,8 +1602,8 @@ function downloadICS(){
 // PHOTO LIGHTBOX  (5.7)
 // ----------------------------------------------------------------
 var photos=[
-  {src:'photo1.jpg',alt:'Mohit Kumar Chourasia — groom portrait'},
-  {src:'photo4.jpg',alt:'Jyoti Kumari — bride portrait'}
+  {src:'photo1.jpg',alt:'Mohit Chourasia — groom portrait'},
+  {src:'photo4.jpg',alt:'Jyoti Chourasia — bride portrait'}
 ];
 var lbIdx=0;
 var lb=document.getElementById('lightbox');
@@ -1842,5 +1988,20 @@ function releaseLanterns(){
 
 <!-- Background music — starts when invitation is revealed -->
 <audio id="bgm" src="Vaseegara-X-Zara-zara-Instrumental.mp3" loop preload="none"></audio>
+
+<!-- Auto-scroll speed control -->
+<div id="as-speed-ctrl" aria-label="Scroll speed">
+  <button id="as-spd-up" aria-label="Faster">+</button>
+  <span id="as-speed-label">1×</span>
+  <button id="as-spd-dn" aria-label="Slower">−</button>
+</div>
+
+<!-- Auto-scroll arrows -->
+<button id="as-btn-up" aria-label="Auto-scroll upward">
+  <svg viewBox="0 0 24 24"><polyline points="6,15 12,9 18,15"/></svg>
+</button>
+<button id="as-btn-down" aria-label="Auto-scroll downward">
+  <svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg>
+</button>
 </body>
 </html>
