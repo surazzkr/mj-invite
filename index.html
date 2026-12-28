@@ -108,9 +108,9 @@ body::before{
 /* AUTO-SCROLL ARROWS */
 #as-btn-up,#as-btn-down{
   position:fixed;right:20px;
-  width:44px;height:44px;border-radius:50%;
+  width:52px;border-radius:28px;padding:8px 4px;
   background:var(--maroon);border:2px solid var(--gold);
-  display:flex;align-items:center;justify-content:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   cursor:pointer;z-index:1000;
   opacity:0;pointer-events:none;
   transition:opacity .35s ease;
@@ -123,6 +123,7 @@ body::before{
 #as-btn-up.as-show{animation:as-bounce-up 1.6s ease-in-out infinite}
 #as-btn-down.as-show{animation:as-bounce-down 1.6s ease-in-out infinite}
 #as-btn-up svg,#as-btn-down svg{width:20px;height:20px;fill:none;stroke:var(--gold-lt);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#as-btn-up span,#as-btn-down span{font-family:'Noto Serif Devanagari',serif;font-size:10px;color:var(--gold);line-height:1}
 @keyframes as-bounce-up{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes as-bounce-down{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 /* Speed control */
@@ -137,13 +138,14 @@ body::before{
 }
 #as-speed-ctrl.as-show{opacity:1;pointer-events:auto}
 #as-speed-ctrl button{
-  width:34px;height:34px;border-radius:50%;
+  width:40px;border-radius:20px;padding:4px 2px;
   background:transparent;border:none;
-  color:var(--gold-lt);font-size:20px;line-height:1;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--gold-lt);font-size:16px;line-height:1;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   -webkit-tap-highlight-color:transparent;
 }
 #as-speed-ctrl button:active{background:rgba(255,255,255,.12)}
+#as-speed-ctrl button span{font-family:'Noto Serif Devanagari',serif;font-size:9px;color:var(--gold);line-height:1}
 #as-speed-label{
   font-family:'Cinzel Decorative',serif;font-size:13px;
   color:var(--gold);letter-spacing:.5px;padding:2px 0;
@@ -1031,8 +1033,8 @@ body::before{
 
   <p class="hero-date reveal">15 February 2027 &nbsp;|&nbsp; <span style="font-family:'Rozha One',serif">सोमवार</span></p>
 
-  <button class="btn reveal" onclick="document.getElementById('section-countdown').scrollIntoView({behavior:'smooth'})" style="margin-top:20px">
-    Save the Date
+  <button class="btn reveal" onclick="document.getElementById('section-venue').scrollIntoView({behavior:'smooth'})" style="margin-top:20px;flex-direction:column;gap:2px">
+    Save the Date <span style="font-family:'Noto Serif Devanagari',serif;font-size:.7em;opacity:.85;letter-spacing:.5px">तारीख याद रखें</span>
   </button>
 
   <span class="scroll-hint" aria-hidden="true">&#8964;</span>
@@ -1114,7 +1116,7 @@ body::before{
 </div>
 
 <!-- 5.5 VENUE DETAILS -->
-<div class="sec-wrap">
+<div class="sec-wrap" id="section-venue">
   <p class="sec-eyebrow reveal">विवाह स्थल<span class="dot">·</span><span class="en">Venue &amp; Details</span></p>
   <h2 class="sec-title reveal">Jain Milan, Dhanbad</h2>
   <div class="sec-divider reveal" aria-hidden="true"><span>❧</span> ✦ <span style="display:inline-block;transform:scaleX(-1)">❧</span></div>
@@ -1144,11 +1146,11 @@ body::before{
   </div>
 
   <div class="venue-btn-row reveal">
-    <button class="btn" onclick="downloadICS()" aria-label="Add all events to calendar">
-      📅 Add to Calendar
+    <button class="btn" onclick="downloadICS()" aria-label="Add all events to calendar" style="flex-direction:column;gap:2px">
+      📅 Add to Calendar <span style="font-family:'Noto Serif Devanagari',serif;font-size:.7em;opacity:.85;letter-spacing:.5px">कैलेंडर में जोड़ें</span>
     </button>
-    <a class="btn btn-ghost" href="https://maps.app.goo.gl/VqkYeCneLn6xkxSU8?g_st=aw" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Jain Milan on Google Maps">
-      📍 Get Directions
+    <a class="btn btn-ghost" href="https://maps.app.goo.gl/VqkYeCneLn6xkxSU8?g_st=aw" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Jain Milan on Google Maps" style="flex-direction:column;gap:2px">
+      📍 Get Directions <span style="font-family:'Noto Serif Devanagari',serif;font-size:.7em;opacity:.85;letter-spacing:.5px">रास्ता देखें</span>
     </a>
   </div>
 
@@ -1264,8 +1266,8 @@ body::before{
   </p>
 
   <div class="footer-btn-row reveal">
-    <button class="btn" onclick="releaseLanterns()" aria-label="Release wish lanterns">
-      🪔 Release a Wish Lantern
+    <button class="btn" onclick="releaseLanterns()" aria-label="Release wish lanterns" style="flex-direction:column;gap:2px">
+      🪔 Release a Wish Lantern <span style="font-family:'Noto Serif Devanagari',serif;font-size:.7em;opacity:.85;letter-spacing:.5px">दीप लालटेन उड़ाएं</span>
     </button>
   </div>
 
@@ -1593,7 +1595,8 @@ function downloadICS(){
   var blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
   var url=URL.createObjectURL(blob);
   var a=document.createElement('a');
-  a.href=url;a.download='Mohit_Jyoti_Wedding_2027.ics';
+  a.href=url;
+  // No 'download' attr — lets the OS open it directly in the default calendar app
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1000);
 }
@@ -1991,17 +1994,19 @@ function releaseLanterns(){
 
 <!-- Auto-scroll speed control -->
 <div id="as-speed-ctrl" aria-label="Scroll speed">
-  <button id="as-spd-up" aria-label="Faster">+</button>
+  <button id="as-spd-up" aria-label="Faster">+<span>तेज़</span></button>
   <span id="as-speed-label">1×</span>
-  <button id="as-spd-dn" aria-label="Slower">−</button>
+  <button id="as-spd-dn" aria-label="Slower">−<span>धीमा</span></button>
 </div>
 
 <!-- Auto-scroll arrows -->
 <button id="as-btn-up" aria-label="Auto-scroll upward">
   <svg viewBox="0 0 24 24"><polyline points="6,15 12,9 18,15"/></svg>
+  <span>ऊपर</span>
 </button>
 <button id="as-btn-down" aria-label="Auto-scroll downward">
   <svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg>
+  <span>नीचे</span>
 </button>
 </body>
 </html>
