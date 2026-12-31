@@ -1433,9 +1433,9 @@ window.addEventListener('DOMContentLoaded',function(){
   var lastTs   = null;
   var posY     = 0;    // sub-pixel tracked position
   var html     = document.documentElement;
-  var SPEEDS   = [27, 55, 82, 110, 165]; // px/sec: 0.5×,1×,1.5×,2×,3×
-  var LABELS   = ['0.5×','1×','1.5×','2×','3×'];
-  var spdIdx   = 2;   // default 1.5× = 82px/sec
+  var SPEEDS   = [27, 41, 55, 82, 110, 165]; // px/sec: 0.5×,0.75×,1×,1.5×,2×,3×
+  var LABELS   = ['0.5×','0.75×','1×','1.5×','2×','3×'];
+  var spdIdx   = 1;   // default 0.75× = 41px/sec
   var SPEED    = SPEEDS[spdIdx];
 
   function setSpeed(idx){
@@ -1443,7 +1443,7 @@ window.addEventListener('DOMContentLoaded',function(){
     SPEED  = SPEEDS[spdIdx];
     speedLbl.textContent = LABELS[spdIdx];
   }
-  setSpeed(2); // init label
+  setSpeed(1); // init label
 
   function updateBtns(){
     var atTop    = window.scrollY <= 2;
@@ -1571,14 +1571,14 @@ function downloadICS(){
     'PRODID:-//Mohit & Jyoti Wedding//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    'DTSTART;TZID=Asia/Kolkata:20270213T090000',
-    'DTEND;TZID=Asia/Kolkata:20270213T130000',
+    'DTSTART;VALUE=DATE:20270213',
+    'DTEND;VALUE=DATE:20270214',
     'SUMMARY:Matkor / Mandpachadn — Mohit & Jyoti Wedding',
     'LOCATION:Jain Milan\\, Jora Phatak Road\\, Dhanbad\\, Jharkhand 826001',
     'END:VEVENT',
     'BEGIN:VEVENT',
-    'DTSTART;TZID=Asia/Kolkata:20270214T100000',
-    'DTEND;TZID=Asia/Kolkata:20270214T140000',
+    'DTSTART;VALUE=DATE:20270214',
+    'DTEND;VALUE=DATE:20270215',
     'SUMMARY:Haldi / Dev Pujan\\, Dhritahari — Mohit & Jyoti Wedding',
     'LOCATION:Jain Milan\\, Jora Phatak Road\\, Dhanbad\\, Jharkhand 826001',
     'END:VEVENT',
